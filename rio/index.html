@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.25">
+
+  <meta name="author" content="Leandro Gorno">
+  <meta name="author" content="Felipe Iachan">
+  <meta name="author" content="Ana Paula Ruhe">
+  <title>Spatial risk premia in residential real estate</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-86ebd625ae71efa2f613bd655241fa90.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+  /* Lato from the bundled files, so the research look needs no network. */
+  @font-face { font-family: "Lato"; font-weight: 400; font-style: normal; src: local("Lato Regular"), url("../theme/fonts/Lato-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Lato"; font-weight: 400; font-style: italic; src: local("Lato Italic"), url("../theme/fonts/Lato-Italic.ttf") format("truetype"); }
+  @font-face { font-family: "Lato"; font-weight: 600; font-style: normal; src: local("Lato Semibold"), url("../theme/fonts/Lato-Semibold.ttf") format("truetype"); }
+  @font-face { font-family: "Lato"; font-weight: 700; font-style: normal; src: local("Lato Bold"), url("../theme/fonts/Lato-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "Lato"; font-weight: 700; font-style: italic; src: local("Lato Bold Italic"), url("../theme/fonts/Lato-BoldItalic.ttf") format("truetype"); }
+  /* Latin Modern Math (GUST Font License), bundled so equations have the LaTeX look and
+     stretchy braces on any machine, with no network. */
+  @font-face { font-family: "Latin Modern Math Deck"; src: url("../theme/fonts/latinmodern-math.otf") format("opentype"); }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block">
+  <h1 class="title">Spatial risk premia in residential real estate</h1>
+  <p class="subtitle">Rio Finance Meeting, November 27, 2026</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Leandro Gorno 
+</div>
+        <p class="quarto-title-affiliation">
+            FGV EPGE
+          </p>
+    </div>
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Felipe Iachan 
+</div>
+        <p class="quarto-title-affiliation">
+            FGV EPGE
+          </p>
+    </div>
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Ana Paula Ruhe 
+</div>
+        <p class="quarto-title-affiliation">
+            FEA USP
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="real-estate-is-spatial-and-so-are-its-risk-premia" class="slide level2" data-timing="60">
+<h2>Real estate is spatial, and so are its risk premia</h2>
+<ul>
+<li>Housing is a large asset class, with <button type="button" class="pop-gatilho" popovertarget="pop-1">returns comparable to equities</button><span id="pop-1" popover="" class="pop-caixa">Over long samples and many countries, housing has earned returns close to equities (Jordà et al. 2019). In our sample, 2000 to 2023, the average metro earned 1.71 pp per quarter over Treasury bills, against 1.64 for the U.S. stock market. Real estate is about a quarter of U.S. household-sector assets today (Federal Reserve, 2026), and housing is about half of national wealth in rich countries (Piketty and Zucman 2014).</span></li>
+<li>Cheaper locations, and those farther from the center, earn higher yields</li>
+<li>Evidence on total returns is thinner, but points the same way</li>
+</ul>
+<p><span class="source cite">Jordà et al.&nbsp;(2019); Bracke (2015); Clark and Lomax (2020); Ahlfeldt et al.&nbsp;(2023); Gupta et al.&nbsp;(2022); Demers and Eisfeldt (2022); Halket et al.&nbsp;(2023); Amaral et al.&nbsp;(2025)</span></p>
+<div class="legs">
+<div class="leg">
+<p><span class="leg-head hl2">Urban economics</span></p>
+<p>Explains rents across space, with little role for risk.</p>
+</div>
+<div class="leg">
+<p><span class="leg-head hl2">Asset pricing</span></p>
+<p>Explains returns through risk, with little role for space.</p>
+</div>
+</div>
+<div class="takeaway">
+<p>This paper joins the two, and derives <span class="hl">which locations</span> should earn higher returns.</p>
+</div>
+<aside class="notes">
+<p>Planned: 1 min. Yields rise as prices fall and with distance from the center: London and England (Bracke; Clark and Lomax), German cities (Ahlfeldt et al.), U.S. metros (Gupta et al.). Total returns are documented less often: single-family rentals across ZIP codes (Demers and Eisfeldt), lower-income ZIP codes (Halket et al.), across cities (Amaral et al.). Returns differ across and within cities. Several studies point to risk; none derives from the economics of cities which locations should carry higher premia. Risky urban fundamentals set rents, and a discount factor prices them.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="total-returns-separate-risk-premia-from-growth-expectations" class="slide level2" data-timing="80">
+<h2>Total returns separate risk premia from growth expectations</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><span class="hl2">The Gordon growth formula</span>, with a risk premium <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> and rent growth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><mtext mathvariant="normal">rent</mtext><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi><mo>−</mo><mi>g</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P \;=\; \frac{\text{rent}}{r_f + \pi - g}</annotation></semantics></math></p>
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Yield (cap rate)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">rent</mtext><mi>/</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\text{rent}/P</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">= r_f + \pi - g</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expected appreciation</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">= g</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="hl">Expected total return</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">= r_f + \pi</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/gordon.svg" style="width:100.0%"></p>
+</div></div>
+<div class="takeaway">
+<p>A high yield can mean a risky location or a slow-growing one: confounding.<br>
+Most housing data show only one component.</p>
+</div>
+<aside class="notes">
+<p>Planned: 80 s. Say aloud: yields and price growth are the usual measures, and each confounds risk with expected growth. Repeat-sales indices measure appreciation and miss yields; total returns are hard to measure at fine geography. Growth cancels in the total return, so we need both components. In regression terms: regress yields on a location characteristic and expected growth is an omitted variable, so the slope mixes the premium with growth; price indices recover growth but not the premium. The figure: faster growth slides a location along a line of equal total return, more risk moves it to a higher line; a yield alone cannot tell the two moves apart.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="an-open-city-model-with-aggregate-and-local-risk" class="slide level2" data-timing="60">
+<h2>An open-city model with aggregate and local risk</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li><span class="hl2">Cities</span>: jobs at the center, housing at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></li>
+<li><span class="hl2">Workers</span> choose where to live, and commute</li>
+<li><span class="hl2">Investors</span> own the buildings and price risk</li>
+<li><span class="hl2">Shocks</span>: aggregate and city-specific</li>
+</ul>
+</div><div class="column" style="width:46%;">
+<p><img data-src="figs/city.svg" style="width:100.0%"></p>
+</div></div>
+<aside class="notes">
+<p>Planned: 1 min. Continuous time. Open city: workers can always leave for the outside option, whose value also moves with the aggregate shock.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rents-make-workers-indifferent-between-each-location-and-the-outside-option" class="slide level2" data-timing="100">
+<h2>Rents make workers indifferent between each location and the outside option</h2>
+<ul>
+<li><span class="hl2">Preferences:</span> consumption and housing, with housing share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></li>
+<li><span class="hl2">Commuting:</span> takes a share of the wage that grows with distance</li>
+<li><span class="hl2">Mobility:</span> every location must match utility elsewhere, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ψ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Psi_t</annotation></semantics></math></li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">const</mtext><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><munder><munder><mrow><mo>ln</mo><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">wage</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">commute</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>a</mi><mi>k</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">amenities</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">outside option</mtext></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln r_{k,d,t} \;=\; \text{const} \;+\; \frac{1}{1-\alpha}\left(\underbrace{\ln w_{k,t}}_{\text{wage}} \;+\; \underbrace{\ln \kappa_{k,d}}_{\text{commute}} \;+\; \underbrace{\ln a_k}_{\text{amenities}} \;-\; \underbrace{\ln \Psi_t}_{\text{outside option}}\right)</annotation></semantics></math></p>
+<div class="takeaway">
+<p>Rent risk works like a <span class="hl">levered position</span>: long wages, short the outside option.</p>
+</div>
+<div class="backup-links">
+<p><a href="#/bk-prefs">Preferences</a></p>
+</div>
+<aside class="notes">
+<p>Planned: 100 s. Term by term. A higher wage or a shorter commute raises what workers can pay, and competition for the location turns it into rent. Better opportunities elsewhere draw workers away until rents fall. Housing is a share 1 - alpha of spending, so rent moves 1/(1 - alpha) percent per 1 percent of the wage relative to the outside option. Within a city, only the commute differs. In logs, d ln r = (d ln w - d ln Psi)/(1 - alpha): rent risk is long wage risk and short outside-option risk, each with weight above one. The commute share and amenities are fixed, so distance moves the level of rent, not its risk; kappa times w is the wage net of commuting. This is an exposure decomposition, not a traded portfolio; the building’s long-rents, short-costs position later is a real one.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rents-inherit-wage-risk-and-one-discount-factor-prices-any-claim-on-them" class="slide level2" data-timing="100">
+<h2>Rents inherit wage risk, and one discount factor prices any claim on them</h2>
+<ul>
+<li>Rents inherit wage risk: amplified by the housing share, hedged by the outside option</li>
+<li>A discount factor with price of risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> values any cash flow: rents, NOI, real options</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_{k,d,t} \;=\; \frac{r_{k,d,t}}{r_f + \pi_k - \mu_{r,k}}</annotation></semantics></math></p>
+<p><span class="source"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\pi_k</annotation></semantics></math>: premium on the rent risk of city <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, the price of risk times its exposure. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{r,k}</annotation></semantics></math>: expected rent growth.</span></p>
+<div class="takeaway">
+<p>Within a city, the rent claim earns the <span class="hl">same premium</span> at every location.<br>
+Something is missing to explain the within-city facts.</p>
+</div>
+<div class="backup-links">
+<p><a href="#/bk-shocks">Shocks</a> <a href="#/bk-sdf">Discount factor</a></p>
+</div>
+<aside class="notes">
+<p>Planned: 100 s. Wages and the outside option load on the aggregate shock; rents load on their difference, scaled up by 1/(1 - alpha). City-specific shocks pass through too but earn no premium in the benchmark. The price is a Gordon formula with a risk premium. Cities whose rents load more on the aggregate shock earn more: that is the cross-city prediction. Within a city, distance moves the level of rent, not its risk.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ncreif-measures-both-return-components-and-operating-costs" class="slide level2" data-timing="50">
+<h2>NCREIF measures both return components and operating costs</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<ul>
+<li>Institutionally owned apartments</li>
+<li><span class="hl2">Income</span> and <span class="hl2">capital</span> returns, separately</li>
+<li>Expense accounts by category</li>
+<li>48 metros, 312 ZIP codes</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><img data-src="figs/return_components_beta.png" style="width:100.0%"></p>
+<p><span class="source">Metro averages, 2000 to 2023, pp per quarter. Slope −1.06 (s.e. 0.30).</span></p>
+</div></div>
+<aside class="notes">
+<p>Planned: 50 s. Quarterly, appraisal-based. Income return from NOI, capital return from appraised value. Mean excess return 1.71 pp per quarter; income supplies 1.36 of the 2.10 pp total return. Across metros, appreciation offsets most differences in yield, as in the Gordon formula. The colors are beta terciles: next slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="high-beta-cities-earn-higher-average-total-returns" class="slide level2" data-timing="70">
+<h2>High-beta cities earn higher average total returns</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><img data-src="figs/terciles.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:46%;">
+<ul>
+<li>48 metros, sorted by beta</li>
+<li>High minus low: <span class="hl">0.39 pp/qtr</span> (s.e. 0.14)</li>
+<li>About 1.6 points a year</li>
+<li><button type="button" class="pop-gatilho" popovertarget="pop-2">Fama–MacBeth</button><span id="pop-2" popover="" class="pop-caixa">Three beta portfolios: 2.15 pp per quarter per unit of beta (s.e. 0.76). On the 48 cities: raw beta 0.66 (s.e. 0.53), shrunk beta 1.70 (0.74), Zillow beta 0.42 (0.18). Raw city betas are noisy, which pulls the slope toward zero.</span>: same sign, city by city</li>
+</ul>
+<p><span class="source">Beta on the national NCREIF apartment index.</span></p>
+</div></div>
+<div class="backup-links">
+<p><a href="#/bk-fm">Fama–MacBeth</a></p>
+</div>
+<div class="restriction">
+<p><strong>Prediction 1.</strong> Cities whose rents load more on aggregate risk earn higher expected returns. <strong>Data.</strong> Total returns sorted on beta.</p>
+</div>
+<aside class="notes">
+<p>Planned: 70 s. Beta is on the national NCREIF apartment index, full sample. Fama-MacBeth on the three portfolios gives 2.15 pp per quarter per unit of beta (s.e. 0.76); on the 48 cities the sign holds with raw, shrunk and Zillow betas, details in backup.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="within-cities-income-and-total-returns-rise-with-distance" class="slide level2" data-timing="70">
+<h2>Within cities, income and total returns rise with distance</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="figs/quartiles.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<ul>
+<li><span class="hl">Income:</span> 0.72 to 0.89 pp/qtr</li>
+<li><span class="hl2">Total:</span> 0.94 to 1.55 pp/qtr</li>
+<li><span class="hl2">Total, per mile:</span> 2.31 bp/qtr (s.e. 0.80)</li>
+</ul>
+<p><span class="source">Data: 296 ZIP codes in 22 metros, by quartile of distance to the primary employment center.</span></p>
+</div></div>
+<div class="takeaway">
+<p>Rents alone give every location in a city the same premium. <span class="hl">Operating costs</span> can explain the gradient.</p>
+</div>
+<aside class="notes">
+<p>Planned: 70 s. Sample averages of excess returns, closest to farthest quartile. The per-mile slope is a Fama-MacBeth regression on distance. Income returns rise by 17 bp, total returns by about 60: appreciation does not offset the higher yields, so the gradient is in expected returns, not only in yields. The rent claim of the model cannot produce this: every location in a city earns the same premium. Next: what the owner actually receives, rent net of operating costs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="operating-costs-follow-the-local-wage-while-rents-fall-with-distance" class="slide level2" data-timing="70">
+<h2>Operating costs follow the local wage, while rents fall with distance</h2>
+<div class="columns">
+<div class="column" style="width:44%;">
+<p><img data-src="figs/cross_section.svg" style="width:100.0%"></p>
+<p><span class="source">The model’s city, in cross-section.</span></p>
+</div><div class="column" style="width:54%;">
+<ul>
+<li><span class="hl2">Why:</span> rent claims earn the same everywhere</li>
+<li><span class="hl2">Assumption:</span> upkeep is local labor, cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta\, w_{k,t}</annotation></semantics></math></li>
+<li><span class="hl2">Data:</span> costs fall less than rents across locations</li>
+<li><span class="hl">So:</span> margins are thin where rents are low</li>
+</ul>
+<p><span class="source">Cost elasticity to rents: 0.80 (s.e. 0.04), NCREIF expense accounts.</span></p>
+</div></div>
+<aside class="notes">
+<p>Planned: 70 s. The owner receives rent net of operating costs. Maintenance, repairs and management are labor-intensive. The model takes the extreme case, the same cost at every distance; the mechanism only needs costs to fall less than rents, which the expense accounts show. NOI = r - delta w = w (x - delta), with x = r / w.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-same-shock-to-rents-moves-net-income-more-where-margins-are-thin" class="slide level2" data-timing="80">
+<h2>The same shock to rents moves net income more where margins are thin</h2>
+<div class="lev" id="lev-root" data-artefato="leverage" data-pdf-check="Three locations, one shock to rents">
+  <div class="lev-live">
+    <svg class="lev-svg" viewbox="0 0 900 350" role="img" data-no-zoom="" aria-label="Three buildings with rent equal to 2, 1.75 and 1.5 times operating cost. After a 10 percent fall in rents, net operating income falls 20, 23 and 30 percent."></svg>
+    <div class="lev-controls">
+      <button type="button" id="lev-shock">Rents fall 10%</button>
+    </div>
+  </div>
+  <div class="lev-print">
+    <img src="figs/leverage_frames.svg" alt="Three locations with rent equal to 2, 1.75 and 1.5 times cost: after a 10 percent fall in rents, NOI falls 20, 23 and 30 percent">
+    <div class="lev-caption">Three locations, one shock to rents.</div>
+  </div>
+  <span class="fragment" data-lev-step="1" aria-hidden="true"></span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("lev-root");
+  if (!root) return;
+  var svg = root.querySelector(".lev-svg"), btn = root.querySelector("#lev-shock");
+  var NS = "http://www.w3.org/2000/svg", BASE = 274, UNIT = 100, W = 124;
+  // Rent as a multiple of the wage-indexed cost. 2 and 1.5 are the example of
+  // the paper's Section 4.2; 1.75 is the midpoint.
+  var sites = [{name: "Center", r: 2, x: 120}, {name: "Middle ring", r: 1.75, x: 388}, {name: "Outer ring", r: 1.5, x: 656}];
+  var shocked = false;
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  el("line", {x1: 60, x2: 840, y1: BASE, y2: BASE, class: "lev-base"});
+  sites.forEach(function (s) {
+    var top = BASE - s.r * UNIT - 2;
+    el("text", {x: s.x + W / 2, y: 22, class: "lev-name"}, s.name);
+    el("line", {x1: s.x - 14, x2: s.x + W + 14, y1: top, y2: top, class: "lev-guide"});
+    el("rect", {x: s.x, y: BASE - UNIT, width: W, height: UNIT, class: "lev-cost"});
+    s.noi = el("rect", {x: s.x, width: W, class: "lev-noi"});
+    el("text", {x: s.x + W / 2, y: BASE - UNIT / 2 + 7, class: "lev-in"}, "cost");
+    s.noiLabel = el("text", {x: s.x + W / 2, class: "lev-in"}, "NOI");
+    el("text", {x: s.x + W / 2, y: 46, class: "lev-ratio"}, "rent = " + s.r + " × cost");
+    s.fall = el("text", {x: s.x + W / 2, y: BASE + 46, class: "lev-fall"},
+                "NOI falls " + Math.round(100 * 0.1 * s.r / (s.r - 1)) + "%");
+  });
+
+  function draw() {
+    sites.forEach(function (s) {
+      var rent = shocked ? 0.9 * s.r : s.r, h = (rent - 1) * UNIT;
+      s.noi.style.height = h + "px";
+      s.noi.style.y = (BASE - UNIT - h - 2) + "px";
+      s.noiLabel.style.transform = "translateY(" + (BASE - UNIT - h / 2 + 5) + "px)";
+    });
+    root.classList.toggle("is-shocked", shocked);
+    btn.textContent = shocked ? "Reset" : "Rents fall 10%";
+  }
+  function set(v) { shocked = !!v; draw(); }
+
+  // The clicker drives the shock through a fragment step; the button does the same.
+  var step = root.querySelector("[data-lev-step]");
+  btn.addEventListener("click", function () {
+    btn.blur();
+    if (window.Reveal && Reveal.isReady && Reveal.isReady() && root.closest("section") === Reveal.getCurrentSlide()) {
+      if (shocked) Reveal.prevFragment(); else Reveal.nextFragment();
+    } else set(!shocked);
+  });
+  function sync() { set(step.classList.contains("visible")); }
+
+  // The PDF shows the fixed frames in place of the animation.
+  function printMode() {
+    return /[?&]print-pdf\b/.test(location.search)
+      || (window.matchMedia && window.matchMedia("print").matches)
+      || (window.Reveal && Reveal.getConfig && Reveal.getConfig().fragments === false);
+  }
+  function apply() { root.classList.toggle("is-print", !!printMode()); }
+  set(false); apply();
+  window.addEventListener("beforeprint", apply);
+  var n = 0, timer = setInterval(function () { apply(); if (++n > 20) clearInterval(timer); }, 250);
+  function hook() {
+    Reveal.on("ready", function () { apply(); sync(); });
+    Reveal.on("slidechanged", function () { apply(); sync(); });
+    Reveal.on("fragmentshown", sync);
+    Reveal.on("fragmenthidden", sync);
+  }
+  if (window.Reveal && Reveal.on) hook();
+  else window.addEventListener("load", function () { if (window.Reveal && Reveal.on) { hook(); apply(); sync(); } });
+})();
+</script>
+<div class="takeaway">
+<p>NOI is a portfolio long rents and short costs: a <span class="hl">levered</span> position.</p>
+</div>
+<div class="backup-links">
+<p><a href="#/bk-options">Real options</a></p>
+</div>
+<aside class="notes">
+<p>Planned: 80 s. One click: rents fall 10 percent everywhere. Costs do not move, so net income falls 20, 23 and 30 percent. Long rents, short costs: the fall in NOI is 10 percent times rent over NOI. The cost side is itself risky: it follows the wage. If rents fall far enough NOI turns negative: the options to idle and abandon handle that, on a backup slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-building-is-long-a-claim-to-rents-and-short-a-claim-to-wage-indexed-costs" class="slide level2" data-timing="80">
+<h2>A building is long a claim to rents and short a claim to wage-indexed costs</h2>
+<div class="columns">
+<div class="column" style="width:53%;">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><msup><mi>V</mi><mrow><mspace width="0.167em"></mspace><mtext mathvariant="normal">rents</mtext></mrow></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">rises with rent</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><msup><mi>V</mi><mrow><mspace width="0.167em"></mspace><mtext mathvariant="normal">costs</mtext></mrow></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">same at every distance</mtext></munder></mrow><annotation encoding="application/x-tex">P \;=\; \underbrace{V^{\,\text{rents}}}_{\text{rises with rent}} \;-\; \underbrace{V^{\,\text{costs}}}_{\text{same at every distance}}</annotation></semantics></math></p>
+<ul>
+<li>Each leg is priced by its own risk exposure</li>
+<li><span class="hl"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>: % change in value per 1% change in rent</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> = value of rents / value of the building</li>
+<li>Thin margin, high <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>: <span class="hl">leverage</span></li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p><img data-src="figs/elasticity.svg" style="width:100.0%"></p>
+<p><span class="source">Calibrated distance quartiles, fixed-cost profile.</span></p>
+</div></div>
+<div class="backup-links">
+<p><a href="#/bk-pricing">Pricing formulas</a></p>
+</div>
+<aside class="notes">
+<p>Planned: 80 s. Value is affine in rent: the rent leg scales with rent, the cost leg does not. So a 1 percent change in rent moves value by more than 1 percent, and by more where the building is worth little relative to its rent stream. The elasticity is assets over equity.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="thin-margins-raise-expected-returns-when-rents-carry-more-priced-risk-than-wages" class="slide level2" data-timing="90">
+<h2>Thin margins raise expected returns when rents carry more priced risk than wages</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">common to the city</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mi>ε</mi><mspace width="0.167em"></mspace><mo>×</mo><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">rents over wages</mtext></munder></mrow><annotation encoding="application/x-tex">\mathbb{E}[R] - r_f \;=\; \underbrace{\pi_{w,k}}_{\text{common to the city}} \;+\; \varepsilon \,\times \underbrace{(\pi_k - \pi_{w,k})}_{\text{rents over wages}}</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\pi_k</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\pi_{w,k}</annotation></semantics></math>: premia on city <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>’s rent risk and on its wage risk</li>
+<li>Expected returns are <span class="hl">affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>, as for levered equity</li>
+<li>Leverage raises returns if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math>: rents are riskier than wages</li>
+<li>That holds when the housing-share amplification outweighs the outside-option hedge</li>
+</ul>
+<p><span class="source">Throughout, values are finite: discount rates exceed growth, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r &gt; g</annotation></semantics></math> of the Gordon formula.</span></p>
+<div class="restriction">
+<p><strong>Prediction 2.</strong> Within a city, expected returns rise as margins thin, if and only if rents carry more priced risk than wages.<br>
+<strong>Prediction 3.</strong> Yields rise too when the rent claim yields more than the cost claim.</p>
+</div>
+<aside class="notes">
+<p>Planned: 1.5 min. The first term is the premium every building in the city earns. The second scales with the elasticity. Equivalent form: pi_k + (epsilon - 1)(pi_k - pi_w), levered equity. Two separate conditions. Sign: pi_k &gt; pi_w, rents carry more priced risk than wages; since rent risk is wage risk amplified by 1/(1 - alpha) and net of the outside option, this is alpha sigma_w &gt; sigma_Psi. If it fails, leverage lowers returns. Regularity: discount rates exceed growth, as r &gt; g in Gordon, so values are finite and positive and the elasticity falls with rent. Yields: one sentence, the backup slide has the formula. Point back: this is the distance gradient we saw before the costs. The gradient does not test the model; given the model, it says rents carry more priced risk than wages, so the housing-share amplification beats the outside-option hedge.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="taxes-on-value-rise-more-than-one-for-one-with-rents-other-costs-rise-less" class="slide level2" data-timing="80">
+<h2>Taxes on value rise more than one-for-one with rents; other costs rise less</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><img data-src="figs/cost_tax.svg" style="width:100.0%"></p>
+<p><span class="source">Elasticities to rent across ZIP codes within a metro.</span></p>
+</div><div class="column" style="width:52%;">
+<ul>
+<li><span class="hl2">Data:</span> expense accounts, 112 ZIP codes</li>
+<li><span class="hl2">Assumption:</span> non-tax costs rise less than rents</li>
+<li><span class="hl">Prediction:</span> taxes rise more than rents</li>
+<li>Why: taxes follow value, which is levered</li>
+</ul>
+</div></div>
+<div class="backup-links">
+<p><a href="#/bk-tax">Tax formulas</a></p>
+</div>
+<div class="restriction">
+<p><strong>Assumption, checked.</strong> Non-tax costs rise less than proportionally with rents: 0.80 (s.e. 0.04). <strong>Test of Prediction 4.</strong> Taxes on value rise more than one-for-one: 1.19 (s.e. 0.07).</p>
+</div>
+<aside class="notes">
+<p>Planned: 80 s. Two different roles. The 0.80 supports the model’s cost assumption: where rent is 10 percent lower, non-tax costs are only 8 percent lower. The 1.19 tests a prediction: taxes are levied on value, value is levered, so the tax bill is 12 percent lower.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="two-calibrated-cost-profiles-fit-the-income-return-gradient" class="slide level2" data-timing="70">
+<h2>Two calibrated cost profiles fit the income-return gradient</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="figs/calibration.svg" style="width:100.0%"></p>
+</div><div class="column" style="width:48%;">
+<ul>
+<li><span class="hl2">Question:</span> is the mechanism large enough?</li>
+<li><span class="hl2">Inputs:</span> Q1 cost share and the rent gradient</li>
+<li><span class="hl">Fit:</span> largest residual 1.3 bp of a 17 bp spread</li>
+<li>Fitted total spread: 51 and 53 bp; data 61</li>
+</ul>
+</div></div>
+<p><span class="source">A calibration, not an estimation: two parameters, four income-return moments, two cost profiles.</span></p>
+<aside class="notes">
+<p>Planned: 70 s. The tests above ask whether signs line up. This asks about size. Two parameters are chosen to match the four income returns, under a fixed non-tax cost and under the estimated cost elasticity. Both need the rent claim to yield more than the cost claim. Inputs: only the closest quartile’s cost share is measured; the other quartiles’ shares are built from the rent gradient and the cost profile (fixed cost, or elasticity 0.80). Cost shares measured quartile by quartile do not reproduce the gradient. Total returns: holding the elasticities fixed, a slope and an intercept are fitted to the four total returns, which gives the 51 and 53 bp spreads; the check is the shape, a monotone rise, and it misses the jump between the first two quartiles. The tax elasticity is the out-of-sample check: 1.36 under the estimated profile against 1.19 in the data. Drop this slide first if late.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="urban-fundamentals-and-dynamics-organize-spatial-risk-premia" class="slide level2" data-timing="60">
+<h2>Urban fundamentals and dynamics organize spatial risk premia</h2>
+<div class="legs">
+<div class="leg">
+<p><span class="leg-head hl2">In this talk</span></p>
+<ul>
+<li>Rents inherit urban risk; one discount factor prices it</li>
+<li>Across cities, more exposed cities earn more</li>
+<li>Within cities, operating costs lever thin margins</li>
+</ul>
+</div>
+<div class="leg">
+<p><span class="leg-head hl2">Beyond this talk</span></p>
+<ul>
+<li>Real options to idle, restart and rebuild</li>
+<li>A closed system of cities, linked by migration</li>
+<li>Dynamics: time-varying risk and its consequences</li>
+</ul>
+</div>
+</div>
+<div class="takeaway">
+<p>Urban dynamics shape <span class="hl">prices and returns across space</span>.<br>
+The theory is for housing at large; NCREIF has particularly useful data.</p>
+</div>
+<div class="backup-links">
+<p><a href="#/bk-options">Real options</a> <a href="#/bk-time">Time variation</a> <a href="#/bk-yield">Yields</a> <a href="#/bk-scale">Cross-scale</a></p>
+</div>
+<aside class="notes">
+<p>Planned: 60 s. Left: what the talk showed, one sentence each. Right: what the model does that the talk left out. The real options keep values non-negative when NOI turns negative (backup). The closed system lets migration carry wage shocks between cities. The asset pricing here is standard; the model’s strength is dynamics: time-varying risk and what it does to the leverage premium (backup: time variation). Bottom line: the theory is about price formation and returns across space, for housing at large (single-family rentals, owner-occupied housing, REIT portfolios); NCREIF is useful because it observes both return components and operating costs. If asked about limits: appraisal-based returns, and building quality and illiquidity are not separated from leverage.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="backup" class="slide level2 center divider">
+<h2>Backup</h2>
+</section>
+<section id="bk-yield" class="slide level2" data-timing="80">
+<h2>Leverage raises yields when the rent claim yields more than the cost claim</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cap rate</mtext><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>y</mi><mi>r</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>r</mi></msub><mo>−</mo><msub><mi>y</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{cap rate} \;=\; y_r + (\varepsilon - 1)\,(y_r - y_c)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="2.0em"></mspace><mspace width="1.0em"></mspace><msub><mi>y</mi><mi>c</mi></msub><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_r = r_f + \pi_k - \mu_{r,k} \qquad\quad y_c = r_f + \pi_{w,k} - \mu_{w,k}</annotation></semantics></math></p>
+<ul>
+<li>Returns need a risk condition: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math></li>
+<li>Yields need risk net of growth: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>&gt;</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k - \pi_{w,k} &gt; \mu_{r,k} - \mu_{w,k}</annotation></semantics></math></li>
+<li>With equal expected growth of rents and wages, the two coincide</li>
+</ul>
+</section>
+<section id="bk-fm" class="slide level2" data-timing="70">
+<h2>Fama–MacBeth: the price of beta risk across cities</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Price of risk</th>
+<th style="text-align: right;">s.e.</th>
+<th style="text-align: right;">One s.d. of beta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Beta terciles, three portfolios</td>
+<td style="text-align: right;">2.15</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">48 cities, raw beta</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">48 cities, shrunk beta</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">48 cities, Zillow beta</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.18</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Raw city betas are noisy, and their errors pull the slope toward zero</li>
+<li>Shrinking toward the mean, or an outside measure, restores it</li>
+</ul>
+<p><span class="source">pp per quarter per unit of beta; last column, pp per quarter. Newey–West s.e. Betas on the national NCREIF apartment index; Zillow: MSA on national appreciation. 2000 to 2023.</span></p>
+<aside class="notes">
+<p>Planned: 70 s. Two stages: each tercile’s return on the national NCREIF apartment index gives post-ranking betas; then each quarter, returns on betas, and the slopes are averaged. With three portfolios, 2.15 restates the high-minus-low spread per unit of beta. Individual cities: each beta comes from at most 96 quarters of appraisal returns, so measurement error attenuates the slope (0.66). Vasicek shrinkage toward the cross-sectional mean gives 1.70. Zillow betas, a separate data source, give 0.42 on their own scale; the last column puts the three on a common scale: one standard deviation of beta is worth 0.09 to 0.18 pp per quarter, 0.6 to 0.7 points a year for shrunk and Zillow. If pressed: without winsorization the spread is 0.27 (s.e. 0.26); betas and returns cover the same 24 years, so realized national shocks may explain part of it. We read it as consistent with a premium, not as proof.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bk-scale" class="slide level2" data-timing="70">
+<h2>The cross-scale comparison gives a rough check on magnitudes</h2>
+<ul>
+<li>Price of aggregate risk from the within-city gradient: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">\lambda \approx 0.29</annotation></semantics></math></li>
+<li>Implied spread between high- and low-exposure metros: <span class="hl">0.17 pp/qtr</span></li>
+<li>Observed across 28 metros: 0.26 pp/qtr (s.e. 0.22)</li>
+</ul>
+<p><span class="source">The calibrated price of exposure reads sample capital gains as expected returns.</span></p>
+</section>
+<section id="bk-time" class="slide level2" data-timing="90">
+<h2>The leverage premium widens when the price of risk is high</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><mo>×</mo><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">R_{i,t+1} = \alpha_i + \delta_t + \gamma\,\big(\omega^{NT}_i \times cay_t\big) + u_{i,t+1}</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><annotation encoding="application/x-tex">\omega^{NT}_i</annotation></semantics></math>: non-tax operating leverage of ZIP code <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">cay_t</annotation></semantics></math>: consumption-wealth ratio, a proxy for the price of risk</li>
+<li>Estimate: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1.140</mn></mrow><annotation encoding="application/x-tex">\gamma = 1.140</annotation></semantics></math> (s.e. 0.442), with ZIP-code and quarter fixed effects</li>
+</ul>
+</section>
+<section id="bk-tax" class="slide level2" data-timing="60">
+<h2>Taxes on value inherit the building’s leverage</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">tax bill</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>d</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">rent</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{d\ln(\text{tax bill})}{d\ln(\text{rent})} \;=\; 1 + (1-\eta)\,(\varepsilon - 1)</annotation></semantics></math></p>
+<ul>
+<li>The tax bill is a share of value, so it moves with value across locations</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>: elasticity of non-tax costs to rents. With a fixed cost, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta = 0</annotation></semantics></math>, the tax elasticity is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></li>
+<li>Calibrated: 1.96 with a fixed cost, 1.36 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">\eta = 0.80</annotation></semantics></math>. Data: 1.19 (s.e. 0.07)</li>
+<li>A tax on value acts like a higher discount rate: it dampens leverage</li>
+</ul>
+</section>
+<section id="bk-prefs" class="slide level2" data-timing="60">
+<h2>Workers trade consumption against housing, and commuting eats into the wage</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msup><mi>c</mi><mi>α</mi></msup><mspace width="0.167em"></mspace><msup><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mspace width="0.167em"></mspace><mi>a</mi><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><mi>c</mi><mo>+</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mi>s</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">U(c,s,a) \;=\; c^{\alpha}\, s^{1-\alpha}\, a \qquad\qquad c + r_{k,d,t}\, s \;=\; \kappa_{k,d}\, w_{k,t}</annotation></semantics></math></p>
+<p><span class="source"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>: consumption. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>: housing. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>: amenities of the city. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">r_{k,d,t}</annotation></semantics></math>: rent per unit of housing.</span></p>
+<ul>
+<li>Housing takes a constant share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math> of spending</li>
+<li>Commuting costs time, valued at the wage: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><mi>d</mi></mrow><annotation encoding="application/x-tex">\kappa_{k,d} = 1 - \tau_k\, d</annotation></semantics></math></li>
+</ul>
+</section>
+<section id="bk-shocks" class="slide level2" data-timing="60">
+<h2>Wages and the outside option follow geometric Brownian motions</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup><mspace width="2.0em"></mspace><mspace width="1.0em"></mspace><mfrac><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><msub><mi>Ψ</mi><mi>t</mi></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\frac{dw_{k,t}}{w_{k,t}} = \mu_{w,k}\,dt + \sigma_{w,k}\,dB_t + \varsigma_{w,k}\,dB^k_t \qquad\quad \frac{d\Psi_t}{\Psi_t} = \mu_{\Psi}\,dt + \sigma_{\Psi}\,dB_t</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>Ψ</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mo>𝜍</mo><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma_{r,k} = \frac{\sigma_{w,k} - \sigma_{\Psi}}{1-\alpha} \qquad\qquad \varsigma_{r,k} = \frac{\varsigma_{w,k}}{1-\alpha}</annotation></semantics></math></p>
+<ul>
+<li>Rents inherit both loadings, amplified since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/(1-\alpha) &gt; 1</annotation></semantics></math></li>
+<li>City-specific shocks are not hedged by the outside option</li>
+</ul>
+</section>
+<section id="bk-sdf" class="slide level2" data-timing="60">
+<h2>Investors price the rent claim with a stochastic discount factor</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>Λ</mi><mi>t</mi></msub></mrow><msub><mi>Λ</mi><mi>t</mi></msub></mfrac><mo>=</mo><mi>−</mi><mspace width="0.167em"></mspace><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mrow><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mi>λ</mi><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">risk premium </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>π</mi><mi>k</mi></msub></mrow></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">growth</mtext></munder></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\Lambda_t}{\Lambda_t} = -\,r_f\,dt \;-\; \lambda\,dB_t \qquad\qquad P_{k,d,t} \;=\; \frac{r_{k,d,t}}{r_f \;+\; \underbrace{\lambda\,\sigma_{r,k}}_{\text{risk premium }\pi_k} \;-\; \underbrace{\mu_{r,k}}_{\text{growth}}}</annotation></semantics></math></p>
+<ul>
+<li>Benchmark: one price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> for aggregate risk, none for city-specific risk</li>
+<li>Cap rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= r_f + \pi_k - \mu_{r,k}</annotation></semantics></math>; expected return <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">= r_f + \pi_k</annotation></semantics></math></li>
+</ul>
+</section>
+<section id="bk-pricing" class="slide level2" data-timing="80">
+<h2>Each leg of the building is a Gordon formula</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>x</mi><msub><mi>y</mi><mi>r</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of rents</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>δ</mi><msub><mi>y</mi><mi>c</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of costs</mtext></munder><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>r</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>c</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\frac{P_{k,d,t}}{w_{k,t}} \;=\; \underbrace{\frac{x}{y_r}}_{\text{value of rents}} \;-\; \underbrace{\frac{\delta}{y_c}}_{\text{value of costs}} \qquad\qquad \begin{aligned} y_r &amp;= r_f + \pi_k - \mu_{r,k} \\ y_c &amp;= r_f + \pi_{w,k} - \mu_{w,k} \end{aligned}</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≡</mo><mi>r</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x \equiv r/w</annotation></semantics></math>: rent relative to the wage, the state variable</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac displaystyle="true"><mi>x</mi><mrow><mi>x</mi><mo>−</mo><mover><mi>δ</mi><mo accent="true">‾</mo></mover></mrow></mfrac></mrow><annotation encoding="application/x-tex">\varepsilon = \dfrac{x}{x - \bar\delta}</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>δ</mi><mspace width="0.167em"></mspace><msub><mi>y</mi><mi>r</mi></msub><mi>/</mi><msub><mi>y</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\bar\delta = \delta\, y_r / y_c</annotation></semantics></math></li>
+<li>Returns rise with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math>, that is, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>&gt;</mo><msub><mi>σ</mi><mi>Ψ</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\,\sigma_{w,k} &gt; \sigma_\Psi</annotation></semantics></math></li>
+</ul>
+</section>
+<section id="bk-options" class="slide level2" data-timing="70">
+<h2>The options to idle, restart and rebuild keep values non-negative</h2>
+<div class="columns">
+<div class="column" style="width:53%;">
+<p><img data-src="figs/thresholds.svg" style="width:100.0%"></p>
+<p><span class="source">Idle below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>L</mi></msub><annotation encoding="application/x-tex">x_L</annotation></semantics></math>, restart above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>R</mi></msub><annotation encoding="application/x-tex">x_R</annotation></semantics></math>, build above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>H</mi></msub><annotation encoding="application/x-tex">x_H</annotation></semantics></math>. Schematic.</span></p>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>NOI can turn negative</li>
+<li>The owner can <span class="hl">idle</span> the building</li>
+<li><span class="hl2">Hysteresis:</span> restarts need higher rents</li>
+<li>Option value fades as rents rise</li>
+</ul>
+</div></div>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <style>
+      .reveal .slides [data-figure-zoom] { cursor: zoom-in; }
+      .reveal .slides [data-figure-zoom]:focus-visible {
+        outline: 3px solid #d97757;
+        outline-offset: 4px;
+      }
+      .figure-zoom {
+        box-sizing: border-box;
+        display: none;
+        width: 96vw;
+        height: 94vh;
+        max-width: none;
+        max-height: none;
+        padding: 12px;
+        border: 1px solid #b0aea5;
+        border-radius: 8px;
+        background: #faf9f5;
+        color: #141413;
+        font: 16px Arial, sans-serif;
+      }
+      .figure-zoom[open] { display: flex; flex-direction: column; gap: 8px; }
+      .figure-zoom::backdrop { background: rgba(20, 20, 19, .82); }
+      .figure-zoom-header { display: flex; align-items: center; gap: 8px; flex: none; }
+      .figure-zoom-title { flex: 1; min-width: 0; margin: 0; font-size: 16px; }
+      .figure-zoom button {
+        flex: none;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 4px 8px;
+        border: 1px solid #b0aea5;
+        border-radius: 4px;
+        color: #141413;
+        background: #fff;
+        font: 20px Arial, sans-serif;
+        cursor: pointer;
+      }
+      .figure-zoom button:focus-visible { outline: 3px solid #d97757; outline-offset: 2px; }
+      .figure-zoom button:disabled { opacity: .4; cursor: default; }
+      .figure-zoom-level { min-width: 45px; text-align: center; }
+      .figure-zoom-viewport {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+      }
+      .figure-zoom-stage { display: grid; place-items: center; }
+      .figure-zoom-stage > img, .figure-zoom-stage > svg {
+        display: block;
+        flex: none;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        user-select: none;
+      }
+      .figure-zoom-viewport.can-pan { cursor: grab; }
+      .figure-zoom-viewport.is-panning { cursor: grabbing; }
+      @media (max-width: 600px) {
+        .figure-zoom-title { font-size: 13px; }
+        .figure-zoom-header { gap: 4px; }
+        .figure-zoom { padding: 6px; }
+        .figure-zoom button { min-width: 36px; padding: 4px; }
+      }
+      @media print {
+        .figure-zoom, .figure-zoom::backdrop { display: none !important; }
+        .reveal .slides [data-figure-zoom] { outline: none !important; }
+      }
+      html.print-pdf .figure-zoom, body.print-pdf .figure-zoom { display: none !important; }
+    </style>
+    <script>
+    (() => {
+      "use strict";
+      // Shared by all reveal.js decks; does not wrap or resize the original figures.
+      function initialize() {
+        const slides = document.querySelector(".reveal .slides");
+        if (!slides || !HTMLDialogElement.prototype.showModal) return;
+        const printing = () => matchMedia("print").matches ||
+          document.documentElement.classList.contains("print-pdf") ||
+          document.body.classList.contains("print-pdf") || /[?&]print-pdf(?:[=&]|$)/.test(location.search);
+        const dialog = document.createElement("dialog");
+        dialog.className = "figure-zoom";
+        dialog.setAttribute("aria-labelledby", "figure-zoom-title");
+        dialog.innerHTML = `
+          <header class="figure-zoom-header">
+            <p class="figure-zoom-title" id="figure-zoom-title"></p>
+            <button type="button" data-action="less" aria-label="Diminuir ampliação">−</button>
+            <span class="figure-zoom-level" aria-live="polite"></span>
+            <button type="button" data-action="more" aria-label="Aumentar ampliação">+</button>
+            <button type="button" data-action="fit" aria-label="Ajustar figura à janela">Ajustar</button>
+            <button type="button" data-action="close" aria-label="Fechar figura ampliada">×</button>
+          </header>
+          <div class="figure-zoom-viewport"><div class="figure-zoom-stage"></div></div>`;
+        document.body.append(dialog);
+        const viewport = dialog.querySelector(".figure-zoom-viewport");
+        const stage = dialog.querySelector(".figure-zoom-stage");
+        const title = dialog.querySelector(".figure-zoom-title");
+        const level = dialog.querySelector(".figure-zoom-level");
+        const closeButton = dialog.querySelector('[data-action="close"]');
+        let trigger, media, dimensions, zoom = 1, drag = null, serial = 0;
+        const svgStyles = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width",
+          "stroke-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap",
+          "stroke-linejoin", "opacity", "color", "font-family", "font-size", "font-weight",
+          "font-style", "letter-spacing", "line-height", "white-space", "text-align", "box-sizing",
+          "margin-top", "margin-right", "margin-bottom", "margin-left", "text-anchor", "dominant-baseline", "visibility",
+          "display", "paint-order", "vector-effect", "clip-path", "filter", "marker-start", "marker-mid", "marker-end"];
+        const label = el => el.getAttribute("aria-label") || el.getAttribute("alt") ||
+          el.querySelector("title")?.textContent || el.closest("section")?.querySelector("h2")?.textContent || "Figura";
+        const eligible = el => !el.closest("a, button, .math, .MathJax, mjx-container, .MJX_Assistive_MathML, .nolightbox, [data-no-zoom]") &&
+          !(el.tagName.toLowerCase() === "svg" && el.parentElement.closest("svg"));
+        function decorate() {
+          slides.querySelectorAll("img, svg").forEach(el => {
+            if (!eligible(el) || el.hasAttribute("data-figure-zoom")) return;
+            el.setAttribute("data-figure-zoom", "");
+            el.setAttribute("tabindex", "0");
+            el.setAttribute("role", "button");
+            if (!el.hasAttribute("title")) el.setAttribute("title", "Clique para ampliar");
+            el.setAttribute("aria-label", `Ampliar figura: ${label(el)}`);
+          });
+        }
+        function snapshotSVG(source) {
+          const clone = source.cloneNode(true);
+          const originals = [source, ...source.querySelectorAll("*")];
+          const copies = [clone, ...clone.querySelectorAll("*")];
+          const ids = new Map();
+          copies.forEach((el, i) => {
+            const style = getComputedStyle(originals[i]);
+            svgStyles.forEach(name => el.style.setProperty(name, style.getPropertyValue(name)));
+            if (el.id) { ids.set(el.id, `figure-zoom-${++serial}-${el.id}`); el.id = ids.get(el.id); }
+            el.removeAttribute("data-figure-zoom");
+            el.removeAttribute("tabindex");
+          });
+          copies.forEach(el => [...el.attributes].forEach(attr => {
+            const value = attr.value.replace(/url\(["']?(?:[^)#]*#)([^)"']+)["']?\)/g,
+              (match, id) => ids.has(id) ? `url(#${ids.get(id)})` : match);
+            if (value !== attr.value) el.setAttribute(attr.name, value);
+            if ((attr.name === "href" || attr.name === "xlink:href") && ids.has(attr.value.slice(1)))
+              el.setAttribute(attr.name, `#${ids.get(attr.value.slice(1))}`);
+          }));
+          // Mermaid scopes its embedded CSS with the SVG's ID.
+          clone.querySelectorAll("style").forEach(el => {
+            el.textContent = el.textContent.replace(/#([\w-]+)/g,
+              (match, id) => ids.has(id) ? `#${ids.get(id)}` : match);
+          });
+          clone.setAttribute("role", "img");
+          return clone;
+        }
+        function layout(recenter = false) {
+          if (!dialog.open || !dimensions) return;
+          const fit = Math.min(viewport.clientWidth / dimensions.width, viewport.clientHeight / dimensions.height);
+          const width = dimensions.width * fit * zoom, height = dimensions.height * fit * zoom;
+          const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(stage.clientWidth, 1);
+          const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / Math.max(stage.clientHeight, 1);
+          stage.style.width = `${Math.max(width, viewport.clientWidth)}px`;
+          stage.style.height = `${Math.max(height, viewport.clientHeight)}px`;
+          media.style.setProperty("width", `${width}px`, "important");
+          media.style.setProperty("height", `${height}px`, "important");
+          viewport.scrollLeft = (recenter ? .5 : centerX) * stage.clientWidth - viewport.clientWidth / 2;
+          viewport.scrollTop = (recenter ? .5 : centerY) * stage.clientHeight - viewport.clientHeight / 2;
+          viewport.classList.toggle("can-pan", zoom > 1);
+          level.textContent = `${Math.round(zoom * 100)}%`;
+          dialog.querySelector('[data-action="less"]').disabled = zoom <= 1;
+          dialog.querySelector('[data-action="more"]').disabled = zoom >= 6;
+        }
+        function close() { if (dialog.open) dialog.close(); }
+        function open(source) {
+          if (printing() || dialog.open || !eligible(source)) return;
+          const isSVG = source.tagName.toLowerCase() === "svg";
+          if (!isSVG && (!source.complete || !source.naturalWidth)) return;
+          trigger = source;
+          const box = source.getBoundingClientRect();
+          const vb = isSVG ? source.viewBox.baseVal : null;
+          dimensions = {width: vb?.width || source.naturalWidth || box.width,
+            height: vb?.height || source.naturalHeight || box.height};
+          if (!dimensions.width || !dimensions.height) return;
+          media = isSVG ? snapshotSVG(source) : document.createElement("img");
+          if (!isSVG) { media.src = source.currentSrc || source.src; media.alt = source.alt; media.draggable = false; }
+          title.textContent = label(source).replace(/^Ampliar figura: /, "");
+          stage.replaceChildren(media);
+          zoom = 1;
+          dialog.showModal();
+          layout(true);
+          closeButton.focus();
+        }
+        function changeZoom(value) { zoom = Math.max(1, Math.min(6, value)); layout(); }
+        slides.addEventListener("click", event => {
+          if (event.target.closest("a, button, input")) return;
+          const source = event.target.closest("[data-figure-zoom]");
+          if (!source || event.altKey || event.ctrlKey || event.metaKey) return;
+          event.preventDefault(); event.stopPropagation(); open(source);
+        });
+        slides.addEventListener("keydown", event => {
+          if (!["Enter", " "].includes(event.key) || !event.target.matches("[data-figure-zoom]")) return;
+          event.preventDefault(); event.stopPropagation(); open(event.target);
+        });
+        dialog.addEventListener("click", event => {
+          const action = event.target.closest("[data-action]")?.dataset.action;
+          if (action === "close" || event.target === dialog) close();
+          else if (action === "more") changeZoom(zoom * 1.5);
+          else if (action === "less") changeZoom(zoom / 1.5);
+          else if (action === "fit") { zoom = 1; layout(true); }
+        });
+        dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
+        dialog.addEventListener("close", () => {
+          stage.replaceChildren(); drag = null;
+          viewport.classList.remove("is-panning");
+          if (trigger?.isConnected) trigger.focus({preventScroll: true});
+        });
+        window.addEventListener("keydown", event => {
+          if (!dialog.open) return;
+          event.stopImmediatePropagation();
+          if (event.key === "Escape") { event.preventDefault(); close(); }
+          else if (event.key === "+" || event.key === "=") { event.preventDefault(); changeZoom(zoom * 1.5); }
+          else if (event.key === "-") { event.preventDefault(); changeZoom(zoom / 1.5); }
+          else if (event.key.startsWith("Arrow")) {
+            event.preventDefault();
+            viewport.scrollBy({left: event.key === "ArrowRight" ? 80 : event.key === "ArrowLeft" ? -80 : 0,
+              top: event.key === "ArrowDown" ? 80 : event.key === "ArrowUp" ? -80 : 0});
+          }
+        }, true);
+        viewport.addEventListener("pointerdown", event => {
+          if (zoom <= 1 || event.button !== 0 || event.pointerType !== "mouse") return;
+          drag = {x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
+          viewport.setPointerCapture(event.pointerId); viewport.classList.add("is-panning");
+          event.preventDefault();
+        });
+        viewport.addEventListener("pointermove", event => {
+          if (!drag) return;
+          viewport.scrollLeft = drag.left + drag.x - event.clientX;
+          viewport.scrollTop = drag.top + drag.y - event.clientY;
+        });
+        const stopDrag = () => { drag = null; viewport.classList.remove("is-panning"); };
+        viewport.addEventListener("pointerup", stopDrag);
+        viewport.addEventListener("pointercancel", stopDrag);
+        window.addEventListener("resize", () => layout());
+        window.addEventListener("beforeprint", close);
+        decorate();
+        new MutationObserver(decorate).observe(slides, {childList: true, subtree: true});
+        function connectReveal() {
+          if (!window.Reveal?.on) { requestAnimationFrame(connectReveal); return; }
+          window.Reveal.on("slidechanged", close);
+        }
+        connectReveal();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, {once: true});
+      else initialize();
+    })();
+    </script>
+    <!-- PROVENANCE tier=T2 origin=Financas/AI workspace/recursos/pop.html (copied 2026-11-26, research-look colors) produced_by=claude-opus-5-5 verified=n/a; styles and keyboard handling for the click-to-open notes made by theme/pop.lua -->
+    <style>
+      .reveal .slides button.pop-gatilho {
+        all: unset;
+        cursor: help;
+        color: inherit;
+        font: inherit;
+        border-bottom: 2px dotted #D55E00;
+      }
+      .reveal .slides button.pop-gatilho:hover { background: rgba(213, 94, 0, .10); }
+      .reveal .slides button.pop-gatilho:focus-visible { outline: 3px solid #D55E00; outline-offset: 2px; }
+      /* A caixa vai para a camada superior do navegador: não herda a escala do reveal,
+         por isso o tamanho da fonte acompanha a janela (vw). */
+      .pop-caixa {
+        position: fixed;
+        inset: 0 !important;
+        margin: auto !important;
+        width: fit-content;
+        height: fit-content;
+        box-sizing: border-box;
+        max-width: min(46em, 85vw);
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 1.1em 1.4em;
+        border: 2px solid #D55E00;
+        border-radius: 8px;
+        background: #FDF6E3;
+        color: #22262b;
+        font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+        font-size: clamp(17px, 1.6vw, 32px);
+        line-height: 1.45;
+        text-align: left;
+        box-shadow: 0 10px 34px rgba(34, 38, 43, .28);
+      }
+      .pop-caixa::backdrop { background: rgba(34, 38, 43, .25); }
+      @media print {
+        .pop-caixa { display: none !important; }
+        .reveal .slides button.pop-gatilho { border-bottom: none; }
+      }
+    </style>
+    <script>
+      (function () {
+        // Enquanto um pop-up está aberto, o teclado do reveal fica desligado:
+        // Esc só fecha o pop-up (sem abrir a visão geral) e as setas não mudam de slide.
+        document.addEventListener("toggle", function (e) {
+          var el = e.target;
+          if (!el.classList || !el.classList.contains("pop-caixa") || !window.Reveal) return;
+          var aberto = document.querySelector(".pop-caixa:popover-open") !== null;
+          window.Reveal.configure({ keyboard: !aberto });
+        }, true);
+        function liga() {
+          if (!window.Reveal || !window.Reveal.on) return setTimeout(liga, 100);
+          window.Reveal.on("slidechanged", function () {
+            document.querySelectorAll(".pop-caixa:popover-open").forEach(function (p) { p.hidePopover(); });
+          });
+        }
+        liga();
+      })();
+    </script>
+    <!-- PROVENANCE tier=T2 origin=new produced_by=claude-opus-5-5 (2026-11-26) verified=n/a; slide numbers that count the talk only: "n / N" up to the slide before the Backup divider, then A1, A2, ... for backup slides -->
+    <script>
+      (function () {
+        function setup() {
+          if (!window.Reveal || !Reveal.isReady || !Reveal.isReady()) return setTimeout(setup, 100);
+          var slides = Reveal.getSlides();
+          var cut = slides.findIndex(function (s) { return s.id === "backup"; });
+          if (cut < 0) return;  // a deck without a Backup divider keeps reveal's numbering
+          Reveal.configure({
+            slideNumber: function (slide) {
+              var i = Reveal.getSlides().indexOf(slide || Reveal.getCurrentSlide());
+              if (i < cut) return [i + 1, "/", cut];  // numbers: reveal prints "a / b" only when b is a number
+              if (i === cut) return [""];
+              return ["A" + (i - cut)];
+            }
+          });
+        }
+        setup();
+      })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
