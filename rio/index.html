@@ -666,7 +666,7 @@ Something is missing to explain the within-city facts.</p>
       }</style></aside>
 </section>
 <section id="two-calibrated-cost-profiles-fit-the-income-return-gradient" class="slide level2" data-timing="70">
-<h2>Two calibrated cost profiles fit the income-return gradient</h2>
+<h2><button type="button" class="pop-gatilho" popovertarget="pop-4">Two calibrated cost profiles</button><span id="pop-4" popover="" class="pop-caixa">Either cost profile matches the four income returns.<br><br><strong>Same cost everywhere</strong><br>• margins differ a lot, so risk pricing can be modest<br>• but taxes should rise twice as fast as rents (1.96; data 1.19)<br><br><strong>Costs that scale with rents</strong><br>• margins differ little, so the price of risk and rent growth must be higher<br>• taxes fit better (1.36)</span> fit the income-return gradient</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><img data-src="figs/calibration.svg" style="width:100.0%"></p>
@@ -1362,6 +1362,9 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
         text-align: left;
         box-shadow: 0 10px 34px rgba(34, 38, 43, .28);
       }
+      /* A note inside a title would inherit its weight and color: reset both. */
+      .pop-caixa { font-weight: 400; letter-spacing: normal; text-transform: none; }
+      .pop-caixa strong { font-weight: 700; color: #0072B2; }
       .pop-caixa::backdrop { background: rgba(34, 38, 43, .25); }
       @media print {
         .pop-caixa { display: none !important; }
