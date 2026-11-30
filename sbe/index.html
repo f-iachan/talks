@@ -209,7 +209,7 @@ Ana Paula Ruhe
           display:block!important;
       }</style></aside>
 </section>
-<section id="total-returns-separate-risk-premia-from-growth-expectations" class="slide level2" data-timing="80">
+<section id="total-returns-separate-risk-premia-from-growth-expectations" class="slide level2" data-timing="80" data-mathcolor="π:#D55E00;g:#0072B2">
 <h2>Total returns separate risk premia from growth expectations</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
@@ -242,7 +242,7 @@ Ana Paula Ruhe
 Most housing data show only one component.</p>
 </div>
 <aside class="notes">
-<p>Planned: 80 s. Say aloud: yields and price growth are the usual measures, and each confounds risk with expected growth. Repeat-sales indices measure appreciation and miss yields; total returns are hard to measure at fine geography. Growth cancels in the total return, so we need both components. In regression terms: regress yields on a location characteristic and expected growth is an omitted variable, so the slope mixes the premium with growth; price indices recover growth but not the premium. The figure: faster growth slides a location along a line of equal total return, more risk moves it to a higher line; a yield alone cannot tell the two moves apart.</p>
+<p>Planned: 80 s. Say aloud: yields and price growth are the usual measures, and each confounds risk with expected growth. Repeat-sales indices measure appreciation and miss yields; total returns are hard to measure at fine geography. Point at the coloured terms: g enters twice with opposite signs, lowering the yield and raising appreciation by the same amount, so it cancels in the total return; pi enters once. Total returns isolate the premium, so we need both components. In regression terms: regress yields on a location characteristic and expected growth is an omitted variable, so the slope mixes the premium with growth; price indices recover growth but not the premium. The figure: faster growth slides a location along a line of equal total return, more risk moves it to a higher line; a yield alone cannot tell the two moves apart.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -264,7 +264,7 @@ Most housing data show only one component.</p>
 <li><span class="hl2">Workers</span>: utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>α</mi></msup><msup><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mi>a</mi></mrow><annotation encoding="application/x-tex">c^{\alpha} s^{1-\alpha} a</annotation></semantics></math>, and they commute</li>
 <li><span class="hl2">Mobility</span>: every location offers utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ψ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Psi_t</annotation></semantics></math></li>
 <li><span class="hl2">Investors</span> own the buildings and price risk</li>
-<li><span class="hl2">Shocks</span>: aggregate and city-specific</li>
+<li><span class="hl2"><button type="button" class="pop-gatilho" popovertarget="pop-3">Shocks</button><span id="pop-3" popover="" class="pop-caixa"><strong>Stochastic processes</strong><br>• wage: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup></mrow><annotation encoding="application/x-tex">dw_{k,t}/w_{k,t} = \mu_{w,k},dt + \sigma_{w,k},dB_t + \varsigma_{w,k},dB^k_t</annotation></semantics></math><br>• outside option: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mi>/</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mo>,</mo><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mo>,</mo><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">d\Psi_t/\Psi_t = \mu_\Psi,dt + \sigma_\Psi,dB_t</annotation></semantics></math><br>• <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>: aggregate shock, priced; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>k</mi></msup><annotation encoding="application/x-tex">B^k</annotation></semantics></math>: city shock, not priced in the benchmark</span></span>: aggregate and city-specific</li>
 </ul>
 </div><div class="column" style="width:42%;">
 <p><img data-src="figs/city.svg" style="width:100.0%"></p>
@@ -286,46 +286,21 @@ Most housing data show only one component.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="rents-make-workers-indifferent-between-each-location-and-the-outside-option" class="slide level2" data-timing="90">
+<section id="rents-make-workers-indifferent-between-each-location-and-the-outside-option" class="slide level2" data-timing="100">
 <h2>Rents make workers indifferent between each location and the outside option</h2>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">const</mtext><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><munder><munder><mrow><mo>ln</mo><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">wage</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">commute</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>a</mi><mi>k</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">amenities</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">outside option</mtext></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln r_{k,d,t} \;=\; \text{const} \;+\; \frac{1}{1-\alpha}\left(\underbrace{\ln w_{k,t}}_{\text{wage}} \;+\; \underbrace{\ln \kappa_{k,d}}_{\text{commute}} \;+\; \underbrace{\ln a_k}_{\text{amenities}} \;-\; \underbrace{\ln \Psi_t}_{\text{outside option}}\right)</annotation></semantics></math></p>
 <ul>
 <li>Higher wage, shorter commute, better amenities: higher rent</li>
 <li>Better opportunities elsewhere: lower rent</li>
-<li>Housing share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>: rent moves <span class="hl">more than one-for-one</span></li>
+<li>Housing share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>: rent moves <span class="hl"><button type="button" class="pop-gatilho" popovertarget="pop-4">more than one-for-one</button><span id="pop-4" popover="" class="pop-caixa"><strong>Rent risk, in changes</strong><br>• <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>ln</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>ln</mo><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><mi>d</mi><mo>ln</mo><msub><mi>Ψ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\ln r_{k,d,t} = (d\ln w_{k,t} - d\ln \Psi_t)/(1-\alpha)</annotation></semantics></math><br>• aggregate loading: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_{r,k} = (\sigma_{w,k} - \sigma_\Psi)/(1-\alpha)</annotation></semantics></math><br>• city loading: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>𝜍</mo><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varsigma_{r,k} = \varsigma_{w,k}/(1-\alpha)</annotation></semantics></math>, not hedged by the outside option</span></span></li>
 </ul>
 <p><span class="source"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mi>k</mi></msub><mi>d</mi></mrow><annotation encoding="application/x-tex">\kappa_{k,d} = 1 - \tau_k d</annotation></semantics></math>: share of the wage left after commuting.</span></p>
 <div class="takeaway">
-<p>Within a city only the commute differs: the wage and the outside option are common.</p>
+<p>Rent risk works like a <span class="hl">levered position</span>: long wages, short the outside option.<br>
+Within a city only the commute differs, so every location carries the same risk.</p>
 </div>
 <aside class="notes">
-<p>Planned: 1.5 min. Term by term. A higher wage or a shorter commute raises what workers can pay, and competition for the location turns it into rent. Better opportunities elsewhere draw workers away until rents fall. A 1 percent rise in the wage relative to the outside option raises rent by 1/(1 - alpha) percent. In logs the terms add up: kappa times w is the wage net of commuting, kept as two terms because the wage carries the risk and kappa only shifts the level within the city.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="wage-risk-passes-through-to-rents-net-of-the-outside-option" class="slide level2" data-timing="90">
-<h2>Wage risk passes through to rents, net of the outside option</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup><mspace width="2.0em"></mspace><mspace width="1.0em"></mspace><mfrac><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><msub><mi>Ψ</mi><mi>t</mi></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\frac{dw_{k,t}}{w_{k,t}} = \mu_{w,k}\,dt + \sigma_{w,k}\,dB_t + \varsigma_{w,k}\,dB^k_t \qquad\quad \frac{d\Psi_t}{\Psi_t} = \mu_{\Psi}\,dt + \sigma_{\Psi}\,dB_t</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>Ψ</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mo>𝜍</mo><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma_{r,k} = \frac{\sigma_{w,k} - \sigma_{\Psi}}{1-\alpha} \qquad\qquad \varsigma_{r,k} = \frac{\varsigma_{w,k}}{1-\alpha}</annotation></semantics></math></p>
-<ul>
-<li>Rents inherit both loadings, amplified by the housing share</li>
-<li>Hedged by the outside option, which moves with the aggregate shock</li>
-<li>City-specific shocks are not hedged</li>
-</ul>
-<div class="takeaway">
-<p>Rent risk works like a <span class="hl">levered position</span>: long wages, short the outside option.</p>
-</div>
-<aside class="notes">
-<p>Planned: 90 s. B is the aggregate shock, B^k the city shock. sigma is the loading on the aggregate shock, varsigma on the city shock. Cities differ in sigma_w: that is the source of the cross-city premium. When wages and the outside option rise together, rents move less. The levered-position line is an exposure decomposition, d ln r = (d ln w - d ln Psi)/(1 - alpha), not a traded portfolio; the building’s long-rents, short-costs position later is a real one.</p>
+<p>Planned: 1.5 min. Term by term. A higher wage or a shorter commute raises what workers can pay, and competition for the location turns it into rent. Better opportunities elsewhere draw workers away until rents fall. A 1 percent rise in the wage relative to the outside option raises rent by 1/(1 - alpha) percent. In logs the terms add up: kappa times w is the wage net of commuting, kept as two terms because the wage carries the risk and kappa only shifts the level within the city. Pop-up on ‘more than one-for-one’: in changes, rent loads on the aggregate shock with sigma_r = (sigma_w - sigma_Psi)/(1 - alpha), the sigma_r of the next slide’s premium; city shocks pass through unhedged but earn no premium in the benchmark. Cities differ in sigma_w: that is the source of the cross-city premium. When wages and the outside option rise together, rents move less. The levered-position line is an exposure decomposition, not a traded portfolio; the building’s long-rents, short-costs position later is a real one.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -352,7 +327,7 @@ Most housing data show only one component.</p>
 Something is missing to explain the within-city facts.</p>
 </div>
 <aside class="notes">
-<p>Planned: 100 s. Benchmark: one price lambda for aggregate risk, none for city-specific risk. The same discount factor values rents, NOI and real options. A Gordon formula with a risk premium: cap rate r_f + pi_k - mu_r, expected return r_f + pi_k. Distance moves the level of rent, not its risk.</p>
+<p>Planned: 100 s. Benchmark: one price lambda for aggregate risk, none for city-specific risk. The same discount factor values rents, NOI and real options. A Gordon formula with a risk premium: cap rate r_f + pi_k - mu_r, expected return r_f + pi_k. Distance moves the level of rent, not its risk. sigma_r is rent’s loading on the aggregate shock, from the pop-up on the rents slide.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -403,7 +378,7 @@ Something is missing to explain the within-city facts.</p>
 <li>48 metros, sorted by beta</li>
 <li>High minus low: <span class="hl">0.39 pp/qtr</span> (s.e. 0.14)</li>
 <li>About 1.6 points a year</li>
-<li><button type="button" class="pop-gatilho" popovertarget="pop-3">Fama–MacBeth</button><span id="pop-3" popover="" class="pop-caixa"><strong>Price of risk, pp per quarter per unit of beta</strong><br>• three beta portfolios: 2.15 (s.e. 0.76)<br>• 48 cities, raw beta: 0.66 (s.e. 0.53)<br>• 48 cities, shrunk beta: 1.70 (s.e. 0.74)<br>• 48 cities, Zillow beta: 0.42 (s.e. 0.18)<br><br>Raw city betas are noisy, which pulls the slope toward zero.</span>: same sign, city by city</li>
+<li><button type="button" class="pop-gatilho" popovertarget="pop-5">Fama–MacBeth</button><span id="pop-5" popover="" class="pop-caixa"><strong>Price of risk, pp per quarter per unit of beta</strong><br>• three beta portfolios: 2.15 (s.e. 0.76)<br>• 48 cities, raw beta: 0.66 (s.e. 0.53)<br>• 48 cities, shrunk beta: 1.70 (s.e. 0.74)<br>• 48 cities, Zillow beta: 0.42 (s.e. 0.18)<br><br>Raw city betas are noisy, which pulls the slope toward zero.</span>: same sign, city by city</li>
 </ul>
 <p><span class="source">Beta on the national NCREIF apartment index.</span></p>
 </div></div>
@@ -698,7 +673,7 @@ Something is missing to explain the within-city facts.</p>
       }</style></aside>
 </section>
 <section id="two-calibrated-cost-profiles-fit-the-income-return-gradient" class="slide level2" data-timing="70">
-<h2><button type="button" class="pop-gatilho" popovertarget="pop-4">Two calibrated cost profiles</button><span id="pop-4" popover="" class="pop-caixa">Either cost profile matches the four income returns.<br><br><strong>Same cost everywhere</strong><br>• margins differ a lot, so risk pricing can be modest<br>• but taxes should rise twice as fast as rents (1.96; data 1.19)<br><br><strong>Costs that scale with rents</strong><br>• margins differ little, so the price of risk and rent growth must be higher<br>• taxes fit better (1.36)</span> fit the income-return gradient</h2>
+<h2><button type="button" class="pop-gatilho" popovertarget="pop-6">Two calibrated cost profiles</button><span id="pop-6" popover="" class="pop-caixa">Either cost profile matches the four income returns.<br><br><strong>Same cost everywhere</strong><br>• margins differ a lot, so risk pricing can be modest<br>• but taxes should rise twice as fast as rents (1.96; data 1.19)<br><br><strong>Costs that scale with rents</strong><br>• margins differ little, so the price of risk and rent growth must be higher<br>• taxes fit better (1.36)</span> fit the income-return gradient</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><img data-src="figs/calibration.svg" style="width:100.0%"></p>
@@ -1437,6 +1412,26 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
           });
         }
         setup();
+      })();
+    </script>
+    <!-- PROVENANCE tier=T2 origin=new produced_by=claude-opus-5-5 (2026-11-30) verified=n/a; colours chosen math symbols on a slide. Pandoc's MathML writer drops \color, so a slide lists symbol:colour pairs in data-mathcolor, e.g. {data-mathcolor="π:#D55E00;g:#0072B2"} -->
+    <script>
+      (function () {
+        function paint() {
+          document.querySelectorAll("section[data-mathcolor]").forEach(function (sec) {
+            var map = {};
+            sec.getAttribute("data-mathcolor").split(";").forEach(function (pair) {
+              var i = pair.indexOf(":");
+              if (i > 0) map[pair.slice(0, i).trim()] = pair.slice(i + 1).trim();
+            });
+            sec.querySelectorAll("math mi").forEach(function (mi) {
+              var c = map[mi.textContent.trim()];
+              if (c) mi.style.color = c;
+            });
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
+        else paint();
       })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
