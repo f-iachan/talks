@@ -144,7 +144,7 @@
 
 <section id="title-slide" class="quarto-title-block">
   <h1 class="title">Spatial risk premia in residential real estate</h1>
-  <p class="subtitle">Rio Finance Meeting, November 27, 2026</p>
+  <p class="subtitle">48th Meeting of the Brazilian Econometric Society, December 17, 2026</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -255,49 +255,25 @@ Most housing data show only one component.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="an-open-city-model-with-aggregate-and-local-risk" class="slide level2" data-timing="60">
+<section id="an-open-city-model-with-aggregate-and-local-risk" class="slide level2" data-timing="75">
 <h2>An open-city model with aggregate and local risk</h2>
 <div class="columns">
-<div class="column" style="width:52%;">
+<div class="column" style="width:56%;">
 <ul>
 <li><span class="hl2">Cities</span>: jobs at the center, housing at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></li>
-<li><span class="hl2">Workers</span> choose where to live, and commute</li>
+<li><span class="hl2">Workers</span>: utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>α</mi></msup><msup><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></msup><mi>a</mi></mrow><annotation encoding="application/x-tex">c^{\alpha} s^{1-\alpha} a</annotation></semantics></math>, and they commute</li>
+<li><span class="hl2">Mobility</span>: every location offers utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ψ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Psi_t</annotation></semantics></math></li>
 <li><span class="hl2">Investors</span> own the buildings and price risk</li>
 <li><span class="hl2">Shocks</span>: aggregate and city-specific</li>
 </ul>
-</div><div class="column" style="width:46%;">
+</div><div class="column" style="width:42%;">
 <p><img data-src="figs/city.svg" style="width:100.0%"></p>
 </div></div>
-<aside class="notes">
-<p>Planned: 1 min. Continuous time. Open city: workers can always leave for the outside option, whose value also moves with the aggregate shock.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="rents-make-workers-indifferent-between-each-location-and-the-outside-option" class="slide level2" data-timing="100">
-<h2>Rents make workers indifferent between each location and the outside option</h2>
-<ul>
-<li><span class="hl2">Preferences:</span> consumption and housing, with housing share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></li>
-<li><span class="hl2">Commuting:</span> takes a share of the wage that grows with distance</li>
-<li><span class="hl2">Mobility:</span> every location must match utility elsewhere, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ψ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Psi_t</annotation></semantics></math></li>
-</ul>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">const</mtext><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><munder><munder><mrow><mo>ln</mo><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">wage</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">commute</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>a</mi><mi>k</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">amenities</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">outside option</mtext></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln r_{k,d,t} \;=\; \text{const} \;+\; \frac{1}{1-\alpha}\left(\underbrace{\ln w_{k,t}}_{\text{wage}} \;+\; \underbrace{\ln \kappa_{k,d}}_{\text{commute}} \;+\; \underbrace{\ln a_k}_{\text{amenities}} \;-\; \underbrace{\ln \Psi_t}_{\text{outside option}}\right)</annotation></semantics></math></p>
-<div class="takeaway">
-<p>Rent risk works like a <span class="hl">levered position</span>: long wages, short the outside option.</p>
-</div>
 <div class="backup-links">
 <p><a href="#/bk-prefs">Preferences</a></p>
 </div>
 <aside class="notes">
-<p>Planned: 100 s. Term by term. A higher wage or a shorter commute raises what workers can pay, and competition for the location turns it into rent. Better opportunities elsewhere draw workers away until rents fall. Housing is a share 1 - alpha of spending, so rent moves 1/(1 - alpha) percent per 1 percent of the wage relative to the outside option. Within a city, only the commute differs. In logs, d ln r = (d ln w - d ln Psi)/(1 - alpha): rent risk is long wage risk and short outside-option risk, each with weight above one. The commute share and amenities are fixed, so distance moves the level of rent, not its risk; kappa times w is the wage net of commuting. This is an exposure decomposition, not a traded portfolio; the building’s long-rents, short-costs position later is a real one.</p>
+<p>Planned: 75 s. Continuous time. c: consumption, s: housing, a: amenities of the city. Housing takes a constant share 1 - alpha of spending, as it does across U.S. metros and over time. Commuting costs time, valued at the wage. Open city: workers can always leave for the outside option, whose value also moves with the aggregate shock.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -310,23 +286,73 @@ Most housing data show only one component.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="rents-inherit-wage-risk-and-one-discount-factor-prices-any-claim-on-them" class="slide level2" data-timing="100">
-<h2>Rents inherit wage risk, and one discount factor prices any claim on them</h2>
+<section id="rents-make-workers-indifferent-between-each-location-and-the-outside-option" class="slide level2" data-timing="90">
+<h2>Rents make workers indifferent between each location and the outside option</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">const</mtext><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><munder><munder><mrow><mo>ln</mo><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">wage</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">commute</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>a</mi><mi>k</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">amenities</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mo>ln</mo><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">outside option</mtext></munder><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln r_{k,d,t} \;=\; \text{const} \;+\; \frac{1}{1-\alpha}\left(\underbrace{\ln w_{k,t}}_{\text{wage}} \;+\; \underbrace{\ln \kappa_{k,d}}_{\text{commute}} \;+\; \underbrace{\ln a_k}_{\text{amenities}} \;-\; \underbrace{\ln \Psi_t}_{\text{outside option}}\right)</annotation></semantics></math></p>
 <ul>
-<li>Rents inherit wage risk: amplified by the housing share, hedged by the outside option</li>
-<li>A discount factor with price of risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> values any cash flow: rents, NOI, real options</li>
+<li>Higher wage, shorter commute, better amenities: higher rent</li>
+<li>Better opportunities elsewhere: lower rent</li>
+<li>Housing share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>: rent moves <span class="hl">more than one-for-one</span></li>
 </ul>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_{k,d,t} \;=\; \frac{r_{k,d,t}}{r_f + \pi_k - \mu_{r,k}}</annotation></semantics></math></p>
-<p><span class="source"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\pi_k</annotation></semantics></math>: premium on the rent risk of city <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, the price of risk times its exposure. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{r,k}</annotation></semantics></math>: expected rent growth.</span></p>
+<p><span class="source"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mi>k</mi></msub><mi>d</mi></mrow><annotation encoding="application/x-tex">\kappa_{k,d} = 1 - \tau_k d</annotation></semantics></math>: share of the wage left after commuting.</span></p>
+<div class="takeaway">
+<p>Within a city only the commute differs: the wage and the outside option are common.</p>
+</div>
+<aside class="notes">
+<p>Planned: 1.5 min. Term by term. A higher wage or a shorter commute raises what workers can pay, and competition for the location turns it into rent. Better opportunities elsewhere draw workers away until rents fall. A 1 percent rise in the wage relative to the outside option raises rent by 1/(1 - alpha) percent. In logs the terms add up: kappa times w is the wage net of commuting, kept as two terms because the wage carries the risk and kappa only shifts the level within the city.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wage-risk-passes-through-to-rents-net-of-the-outside-option" class="slide level2" data-timing="90">
+<h2>Wage risk passes through to rents, net of the outside option</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup><mspace width="2.0em"></mspace><mspace width="1.0em"></mspace><mfrac><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub></mrow><msub><mi>Ψ</mi><mi>t</mi></msub></mfrac><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\frac{dw_{k,t}}{w_{k,t}} = \mu_{w,k}\,dt + \sigma_{w,k}\,dB_t + \varsigma_{w,k}\,dB^k_t \qquad\quad \frac{d\Psi_t}{\Psi_t} = \mu_{\Psi}\,dt + \sigma_{\Psi}\,dB_t</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>Ψ</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mo>𝜍</mo><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma_{r,k} = \frac{\sigma_{w,k} - \sigma_{\Psi}}{1-\alpha} \qquad\qquad \varsigma_{r,k} = \frac{\varsigma_{w,k}}{1-\alpha}</annotation></semantics></math></p>
+<ul>
+<li>Rents inherit both loadings, amplified by the housing share</li>
+<li>Hedged by the outside option, which moves with the aggregate shock</li>
+<li>City-specific shocks are not hedged</li>
+</ul>
+<div class="takeaway">
+<p>Rent risk works like a <span class="hl">levered position</span>: long wages, short the outside option.</p>
+</div>
+<aside class="notes">
+<p>Planned: 90 s. B is the aggregate shock, B^k the city shock. sigma is the loading on the aggregate shock, varsigma on the city shock. Cities differ in sigma_w: that is the source of the cross-city premium. When wages and the outside option rise together, rents move less. The levered-position line is an exposure decomposition, d ln r = (d ln w - d ln Psi)/(1 - alpha), not a traded portfolio; the building’s long-rents, short-costs position later is a real one.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="investors-price-aggregate-rent-risk-so-exposed-cities-earn-more" class="slide level2" data-timing="100">
+<h2>Investors price aggregate rent risk, so exposed cities earn more</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>Λ</mi><mi>t</mi></msub></mrow><msub><mi>Λ</mi><mi>t</mi></msub></mfrac><mo>=</mo><mi>−</mi><mspace width="0.167em"></mspace><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mrow><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mi>λ</mi><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">risk premium </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>π</mi><mi>k</mi></msub></mrow></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">growth</mtext></munder></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\Lambda_t}{\Lambda_t} = -\,r_f\,dt \;-\; \lambda\,dB_t \qquad\qquad P_{k,d,t} \;=\; \frac{r_{k,d,t}}{r_f \;+\; \underbrace{\lambda\,\sigma_{r,k}}_{\text{risk premium }\pi_k} \;-\; \underbrace{\mu_{r,k}}_{\text{growth}}}</annotation></semantics></math></p>
+<div class="prop">
+<p><span class="prop-label">Prediction 1 (cross-city premium).</span> Cities whose rents are more exposed to aggregate risk earn higher expected excess returns.</p>
+</div>
+<div class="intuition">
+<p><span class="prop-label">Intuition.</span> Rents inherit wage risk, net of the outside option, and investors are paid for the aggregate part.</p>
+</div>
 <div class="takeaway">
 <p>Within a city, the rent claim earns the <span class="hl">same premium</span> at every location.<br>
 Something is missing to explain the within-city facts.</p>
 </div>
-<div class="backup-links">
-<p><a href="#/bk-shocks">Shocks</a> <a href="#/bk-sdf">Discount factor</a></p>
-</div>
 <aside class="notes">
-<p>Planned: 100 s. Wages and the outside option load on the aggregate shock; rents load on their difference, scaled up by 1/(1 - alpha). City-specific shocks pass through too but earn no premium in the benchmark. The price is a Gordon formula with a risk premium. Cities whose rents load more on the aggregate shock earn more: that is the cross-city prediction. Within a city, distance moves the level of rent, not its risk.</p>
+<p>Planned: 100 s. Benchmark: one price lambda for aggregate risk, none for city-specific risk. The same discount factor values rents, NOI and real options. A Gordon formula with a risk premium: cap rate r_f + pi_k - mu_r, expected return r_f + pi_k. Distance moves the level of rent, not its risk.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -367,7 +393,7 @@ Something is missing to explain the within-city facts.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="high-beta-cities-earn-higher-average-total-returns" class="slide level2" data-timing="70">
+<section id="high-beta-cities-earn-higher-average-total-returns" class="slide level2" data-timing="60">
 <h2>High-beta cities earn higher average total returns</h2>
 <div class="columns">
 <div class="column" style="width:52%;">
@@ -381,14 +407,14 @@ Something is missing to explain the within-city facts.</p>
 </ul>
 <p><span class="source">Beta on the national NCREIF apartment index.</span></p>
 </div></div>
+<div class="restriction">
+<p><strong>Data for Prediction 1.</strong> Total returns sorted on beta.</p>
+</div>
 <div class="backup-links">
 <p><a href="#/bk-fm">Fama–MacBeth</a></p>
 </div>
-<div class="restriction">
-<p><strong>Prediction 1.</strong> Cities whose rents load more on aggregate risk earn higher expected returns. <strong>Data.</strong> Total returns sorted on beta.</p>
-</div>
 <aside class="notes">
-<p>Planned: 70 s. Beta is on the national NCREIF apartment index, full sample. Fama-MacBeth on the three portfolios gives 2.15 pp per quarter per unit of beta (s.e. 0.76); on the 48 cities the sign holds with raw, shrunk and Zillow betas, details in backup.</p>
+<p>Planned: 1 min. Beta is on the national NCREIF apartment index, full sample. Fama-MacBeth on the three portfolios gives 2.15 pp per quarter per unit of beta (s.e. 0.76); on the 48 cities the sign holds with raw, shrunk and Zillow betas, details in backup. This is the fact the model organizes; Prediction 1 says why exposed cities should earn more.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -401,7 +427,7 @@ Something is missing to explain the within-city facts.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="within-cities-income-and-total-returns-rise-with-distance" class="slide level2" data-timing="70">
+<section id="within-cities-income-and-total-returns-rise-with-distance" class="slide level2" data-timing="60">
 <h2>Within cities, income and total returns rise with distance</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
@@ -410,7 +436,7 @@ Something is missing to explain the within-city facts.</p>
 <ul>
 <li><span class="hl">Income:</span> 0.72 to 0.89 pp/qtr</li>
 <li><span class="hl2">Total:</span> 0.94 to 1.55 pp/qtr</li>
-<li><span class="hl2"><button type="button" class="pop-gatilho" popovertarget="pop-4">Total, per mile:</button><span id="pop-4" popover="" class="pop-caixa"><img data-src="figs/map_nyc_gradient.png" width="640"><br><strong>New York, coloured by the pooled gradient:</strong> 2.31 bp/qtr per mile times distance to the primary employment center. The estimate pools 296 ZIP codes in 22 metros; the map only draws it on New York.</span></span> 2.31 bp/qtr (s.e. 0.80)</li>
+<li><span class="hl2">Total, per mile:</span> 2.31 bp/qtr (s.e. 0.80)</li>
 </ul>
 <p><span class="source">Data: 296 ZIP codes in 22 metros, by quartile of distance to the primary employment center.</span></p>
 </div></div>
@@ -418,7 +444,7 @@ Something is missing to explain the within-city facts.</p>
 <p>Rents alone give every location in a city the same premium. <span class="hl">Operating costs</span> can explain the gradient.</p>
 </div>
 <aside class="notes">
-<p>Planned: 70 s. Sample averages of excess returns, closest to farthest quartile. The per-mile slope is a Fama-MacBeth regression on distance. Income returns rise by 17 bp, total returns by about 60: appreciation does not offset the higher yields, so the gradient is in expected returns, not only in yields. The rent claim of the model cannot produce this: every location in a city earns the same premium. Next: what the owner actually receives, rent net of operating costs.</p>
+<p>Planned: 1 min. Sample averages of excess returns, closest to farthest quartile. The per-mile slope is a Fama-MacBeth regression on distance. Income returns rise by 17 bp, total returns by about 60: appreciation does not offset the higher yields, so the gradient is in expected returns, not only in yields. The rent claim of the model cannot produce this. Next: what the owner actually receives, rent net of operating costs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -434,20 +460,21 @@ Something is missing to explain the within-city facts.</p>
 <section id="operating-costs-follow-the-local-wage-while-rents-fall-with-distance" class="slide level2" data-timing="70">
 <h2>Operating costs follow the local wage, while rents fall with distance</h2>
 <div class="columns">
-<div class="column" style="width:44%;">
+<div class="column" style="width:42%;">
 <p><img data-src="figs/cross_section.svg" style="width:100.0%"></p>
 <p><span class="source">The model’s city, in cross-section.</span></p>
-</div><div class="column" style="width:54%;">
+</div><div class="column" style="width:56%;">
+<div class="prop">
+<p><span class="prop-label">Assumption 1 (operating costs).</span> Non-tax operating costs rise less than proportionally with rents across locations within a city.</p>
+</div>
 <ul>
-<li><span class="hl2">Why:</span> rent claims earn the same everywhere</li>
-<li><span class="hl2">Assumption:</span> upkeep is local labor, cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta\, w_{k,t}</annotation></semantics></math></li>
-<li><span class="hl2">Data:</span> costs fall less than rents across locations</li>
+<li><span class="hl2">Model:</span> the limiting case, cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mspace width="0.167em"></mspace><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta\, w_{k,t}</annotation></semantics></math> everywhere</li>
+<li><span class="hl2">Data:</span> elasticity of costs to rents 0.80 (s.e. 0.04)</li>
 <li><span class="hl">So:</span> margins are thin where rents are low</li>
 </ul>
-<p><span class="source">Cost elasticity to rents: 0.80 (s.e. 0.04), NCREIF expense accounts.</span></p>
 </div></div>
 <aside class="notes">
-<p>Planned: 70 s. The owner receives rent net of operating costs. Maintenance, repairs and management are labor-intensive. The model takes the extreme case, the same cost at every distance; the mechanism only needs costs to fall less than rents, which the expense accounts show. NOI = r - delta w = w (x - delta), with x = r / w.</p>
+<p>Planned: 70 s. The owner receives rent net of operating costs. Maintenance, repairs and management are labor-intensive, so their cost follows the local wage. NOI = r - delta w = w (x - delta), with x = r / w.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -571,26 +598,22 @@ Something is missing to explain the within-city facts.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="a-building-is-long-a-claim-to-rents-and-short-a-claim-to-wage-indexed-costs" class="slide level2" data-timing="80">
+<section id="a-building-is-long-a-claim-to-rents-and-short-a-claim-to-wage-indexed-costs" class="slide level2" data-timing="90">
 <h2>A building is long a claim to rents and short a claim to wage-indexed costs</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>x</mi><msub><mi>y</mi><mi>r</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of rents</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>δ</mi><msub><mi>y</mi><mi>c</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of costs</mtext></munder><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>r</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>c</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\frac{P_{k,d,t}}{w_{k,t}} \;=\; \underbrace{\frac{x}{y_r}}_{\text{value of rents}} \;-\; \underbrace{\frac{\delta}{y_c}}_{\text{value of costs}} \qquad\qquad \begin{aligned} y_r &amp;= r_f + \pi_k - \mu_{r,k} \\ y_c &amp;= r_f + \pi_{w,k} - \mu_{w,k} \end{aligned}</annotation></semantics></math></p>
 <div class="columns">
-<div class="column" style="width:53%;">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><msup><mi>V</mi><mrow><mspace width="0.167em"></mspace><mtext mathvariant="normal">rents</mtext></mrow></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">rises with rent</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><msup><mi>V</mi><mrow><mspace width="0.167em"></mspace><mtext mathvariant="normal">costs</mtext></mrow></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">same at every distance</mtext></munder></mrow><annotation encoding="application/x-tex">P \;=\; \underbrace{V^{\,\text{rents}}}_{\text{rises with rent}} \;-\; \underbrace{V^{\,\text{costs}}}_{\text{same at every distance}}</annotation></semantics></math></p>
+<div class="column" style="width:52%;">
 <ul>
-<li>Each leg is priced by its own risk exposure</li>
-<li><span class="hl"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>: % change in value per 1% change in rent</li>
+<li>Each leg is a Gordon formula, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≡</mo><mi>r</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x \equiv r/w</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>: % change in value per 1% change in rent</li>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> = value of rents / value of the building</li>
 <li>Thin margin, high <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>: <span class="hl">leverage</span></li>
 </ul>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/elasticity.svg" style="width:100.0%"></p>
-<p><span class="source">Calibrated distance quartiles, fixed-cost profile.</span></p>
+</div><div class="column" style="width:46%;">
+<p><img data-src="figs/elasticity.svg" class="short" style="width:100.0%"></p>
 </div></div>
-<div class="backup-links">
-<p><a href="#/bk-pricing">Pricing formulas</a></p>
-</div>
 <aside class="notes">
-<p>Planned: 80 s. Value is affine in rent: the rent leg scales with rent, the cost leg does not. So a 1 percent change in rent moves value by more than 1 percent, and by more where the building is worth little relative to its rent stream. The elasticity is assets over equity.</p>
+<p>Planned: 1.5 min. Rents carry the premium pi_k, wage-indexed costs the premium on wage risk pi_w. Value is affine in rent: the rent leg scales with rent, the cost leg does not. epsilon = x / (x - delta bar), with delta bar = delta y_r / y_c.&nbsp;The elasticity is assets over equity. The figure marks the calibrated distance quartiles, fixed-cost profile.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -603,22 +626,31 @@ Something is missing to explain the within-city facts.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="thin-margins-raise-expected-returns-when-rents-carry-more-priced-risk-than-wages" class="slide level2" data-timing="90">
-<h2>Thin margins raise expected returns when rents carry more priced risk than wages</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">common to the city</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mi>ε</mi><mspace width="0.167em"></mspace><mo>×</mo><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">rents over wages</mtext></munder></mrow><annotation encoding="application/x-tex">\mathbb{E}[R] - r_f \;=\; \underbrace{\pi_{w,k}}_{\text{common to the city}} \;+\; \varepsilon \,\times \underbrace{(\pi_k - \pi_{w,k})}_{\text{rents over wages}}</annotation></semantics></math></p>
-<ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\pi_k</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\pi_{w,k}</annotation></semantics></math>: premia on city <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>’s rent risk and on its wage risk</li>
-<li>Expected returns are <span class="hl">affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>, as for levered equity</li>
-<li>Leverage raises returns if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math>: rents are riskier than wages</li>
-<li>That holds when the housing-share amplification outweighs the outside-option hedge</li>
-</ul>
-<p><span class="source">Throughout, values are finite: discount rates exceed growth, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r &gt; g</annotation></semantics></math> of the Gordon formula.</span></p>
-<div class="restriction">
-<p><strong>Prediction 2.</strong> Within a city, expected returns rise as margins thin, if and only if rents carry more priced risk than wages.<br>
-<strong>Prediction 3.</strong> Yields rise too when the rent claim yields more than the cost claim.</p>
+<section id="leverage-raises-returns-and-yields-under-different-conditions" class="slide level2" data-timing="110">
+<h2>Leverage raises returns and yields, under different conditions</h2>
+<div class="columns top">
+<div class="column" style="width:49%;">
+<p><span class="hl2">Expected returns</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>r</mi><mi>f</mi></msub><mo>=</mo><msub><mi>π</mi><mi>k</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb{E}[R] - r_f = \pi_k + (\varepsilon - 1)(\pi_k - \pi_{w,k})</annotation></semantics></math></p>
+<div class="prop">
+<p><span class="prop-label">Prediction 2.</span> Within a city, expected excess returns rise with distance if and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math>.</p>
 </div>
+<div class="intuition">
+<p><span class="prop-label">Intuition.</span> Rents are riskier than wages.</p>
+</div>
+</div><div class="column" style="width:49%;">
+<p><span class="hl2">Yields</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cap rate</mtext><mo>=</mo><msub><mi>y</mi><mi>r</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>r</mi></msub><mo>−</mo><msub><mi>y</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{cap rate} = y_r + (\varepsilon - 1)(y_r - y_c)</annotation></semantics></math></p>
+<div class="prop">
+<p><span class="prop-label">Prediction 3.</span> Within a city, cap rates and income returns rise with distance if and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>&gt;</mo><msub><mi>y</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">y_r &gt; y_c</annotation></semantics></math>.</p>
+</div>
+<div class="intuition">
+<p><span class="prop-label">Intuition.</span> Yields need risk net of growth.</p>
+</div>
+</div></div>
+<p><span class="source">Both formulas are those of levered equity. Assumption 2 (finite value): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_r &gt; 0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_c &gt; 0</annotation></semantics></math>, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r &gt; g</annotation></semantics></math> of the Gordon formula.</span></p>
 <aside class="notes">
-<p>Planned: 1.5 min. The first term is the premium every building in the city earns. The second scales with the elasticity. Equivalent form: pi_k + (epsilon - 1)(pi_k - pi_w), levered equity. Two separate conditions. Sign: pi_k &gt; pi_w, rents carry more priced risk than wages; since rent risk is wage risk amplified by 1/(1 - alpha) and net of the outside option, this is alpha sigma_w &gt; sigma_Psi. If it fails, leverage lowers returns. Regularity: discount rates exceed growth, as r &gt; g in Gordon, so values are finite and positive and the elasticity falls with rent. Yields: one sentence, the backup slide has the formula. Point back: this is the distance gradient we saw before the costs. The gradient does not test the model; given the model, it says rents carry more priced risk than wages, so the housing-share amplification beats the outside-option hedge.</p>
+<p>Planned: 110 s. Leverage raises a portfolio’s return when the asset earns more than the liability, and its yield when the asset yields more. Prediction 2’s condition is alpha sigma_w &gt; sigma_Psi: amplification outweighs the outside-option hedge. Prediction 3’s is pi_k - pi_w &gt; mu_r - mu_w. With equal expected growth of rents and wages they coincide. Assumption 2 keeps values finite and positive, so epsilon rises with distance. Point back to the distance gradient: it does not test the model; given the model, it says rents carry more priced risk than wages (Prediction 2) and that the rent claim yields more than the cost claim (Prediction 3).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -631,28 +663,28 @@ Something is missing to explain the within-city facts.</p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="taxes-on-value-rise-more-than-one-for-one-with-rents-other-costs-rise-less" class="slide level2" data-timing="80">
+<section id="taxes-on-value-rise-more-than-one-for-one-with-rents-other-costs-rise-less" class="slide level2" data-timing="90">
 <h2>Taxes on value rise more than one-for-one with rents; other costs rise less</h2>
 <div class="columns">
 <div class="column" style="width:46%;">
 <p><img data-src="figs/cost_tax.svg" style="width:100.0%"></p>
-<p><span class="source">Elasticities to rent across ZIP codes within a metro.</span></p>
+<p><span class="source">Elasticities to rent across ZIP codes within a metro. NCREIF expense accounts, 112 ZIP codes.</span></p>
 </div><div class="column" style="width:52%;">
-<ul>
-<li><span class="hl2">Data:</span> expense accounts, 112 ZIP codes</li>
-<li><span class="hl2">Assumption:</span> non-tax costs rise less than rents</li>
-<li><span class="hl">Prediction:</span> taxes rise more than rents</li>
-<li>Why: taxes follow value, which is levered</li>
-</ul>
+<div class="prop">
+<p><span class="prop-label">Prediction 4 (property taxes).</span> Across locations within a city, property taxes rise more than one-for-one with rents.</p>
+</div>
+<div class="intuition">
+<p><span class="prop-label">Intuition.</span> Taxes follow value, and value is levered.</p>
+</div>
 </div></div>
+<div class="restriction">
+<p><strong>Assumption 1, checked:</strong> non-tax costs, 0.80 (s.e. 0.04). <strong>Test of Prediction 4:</strong> property taxes, 1.19 (s.e. 0.07).</p>
+</div>
 <div class="backup-links">
 <p><a href="#/bk-tax">Tax formulas</a></p>
 </div>
-<div class="restriction">
-<p><strong>Assumption, checked.</strong> Non-tax costs rise less than proportionally with rents: 0.80 (s.e. 0.04). <strong>Test of Prediction 4.</strong> Taxes on value rise more than one-for-one: 1.19 (s.e. 0.07).</p>
-</div>
 <aside class="notes">
-<p>Planned: 80 s. Two different roles. The 0.80 supports the model’s cost assumption: where rent is 10 percent lower, non-tax costs are only 8 percent lower. The 1.19 tests a prediction: taxes are levied on value, value is levered, so the tax bill is 12 percent lower.</p>
+<p>Planned: 90 s. Two different roles. The 0.80 supports Assumption 1: where rent is 10 percent lower, non-tax costs are only 8 percent lower. The 1.19 tests Prediction 4: the tax bill is 12 percent lower. A tax on value acts like a higher discount rate and dampens leverage; the backup slide has the formula and the calibrated values, 1.96 and 1.36.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -666,7 +698,7 @@ Something is missing to explain the within-city facts.</p>
       }</style></aside>
 </section>
 <section id="two-calibrated-cost-profiles-fit-the-income-return-gradient" class="slide level2" data-timing="70">
-<h2><button type="button" class="pop-gatilho" popovertarget="pop-5">Two calibrated cost profiles</button><span id="pop-5" popover="" class="pop-caixa">Either cost profile matches the four income returns.<br><br><strong>Same cost everywhere</strong><br>• margins differ a lot, so risk pricing can be modest<br>• but taxes should rise twice as fast as rents (1.96; data 1.19)<br><br><strong>Costs that scale with rents</strong><br>• margins differ little, so the price of risk and rent growth must be higher<br>• taxes fit better (1.36)</span> fit the income-return gradient</h2>
+<h2><button type="button" class="pop-gatilho" popovertarget="pop-4">Two calibrated cost profiles</button><span id="pop-4" popover="" class="pop-caixa">Either cost profile matches the four income returns.<br><br><strong>Same cost everywhere</strong><br>• margins differ a lot, so risk pricing can be modest<br>• but taxes should rise twice as fast as rents (1.96; data 1.19)<br><br><strong>Costs that scale with rents</strong><br>• margins differ little, so the price of risk and rent growth must be higher<br>• taxes fit better (1.36)</span> fit the income-return gradient</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><img data-src="figs/calibration.svg" style="width:100.0%"></p>
@@ -681,6 +713,39 @@ Something is missing to explain the within-city facts.</p>
 <p><span class="source">A calibration, not an estimation: two parameters, four income-return moments, two cost profiles.</span></p>
 <aside class="notes">
 <p>Planned: 70 s. The tests above ask whether signs line up. This asks about size. Two parameters are chosen to match the four income returns, under a fixed non-tax cost and under the estimated cost elasticity. Both need the rent claim to yield more than the cost claim. Inputs: only the closest quartile’s cost share is measured; the other quartiles’ shares are built from the rent gradient and the cost profile (fixed cost, or elasticity 0.80). Cost shares measured quartile by quartile do not reproduce the gradient. Total returns: holding the elasticities fixed, a slope and an intercept are fitted to the four total returns, which gives the 51 and 53 bp spreads; the check is the shape, a monotone rise, and it misses the jump between the first two quartiles. The tax elasticity is the out-of-sample check: 1.36 under the estimated profile against 1.19 in the data. Drop this slide first if late.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<div class="backup-links">
+<p><a href="#/bk-scale">Cross-scale</a></p>
+</div>
+</section>
+<section id="the-leverage-premium-widens-when-the-price-of-risk-is-high" class="slide level2" data-timing="90">
+<h2>The leverage premium widens when the price of risk is high</h2>
+<div class="prop">
+<p><span class="prop-label">Prediction 5 (leverage premium over time).</span> Within a city, the expected return spread between high- and low-leverage properties widens when the price of aggregate risk is high.</p>
+</div>
+<div class="intuition">
+<p><span class="prop-label">Intuition.</span> Leverage multiplies whatever the price of risk is at the time.</p>
+</div>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><mo>×</mo><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">R_{i,t+1} = \alpha_i + \delta_t + \gamma\,\big(\omega^{NT}_i \times cay_t\big) + u_{i,t+1}</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><annotation encoding="application/x-tex">\omega^{NT}_i</annotation></semantics></math>: leverage from expense accounts; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">cay_t</annotation></semantics></math>: price-of-risk proxy</li>
+<li>Estimate: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1.140</mn></mrow><annotation encoding="application/x-tex">\gamma = 1.140</annotation></semantics></math> (s.e. 0.442), ZIP and quarter fixed effects</li>
+</ul>
+<div class="restriction">
+<p><strong>Test of Prediction 5.</strong> Leverage interacted with the consumption-wealth ratio.</p>
+</div>
+<aside class="notes">
+<p>Planned: 90 s. In the model, pi_i(z) = pi_0(z) + Gamma(z) epsilon_i(z): a part common to the city and a part proportional to the elasticity, Gamma being the premium per unit of elasticity. The prediction needs both ingredients: without operating costs epsilon is one everywhere; without a time-varying price of risk the spread does not move. The interaction mixes the change in the price of risk with changes in loadings, so it does not recover the price of risk by itself.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -718,10 +783,10 @@ Something is missing to explain the within-city facts.</p>
 The theory is for housing at large; NCREIF has particularly useful data.</p>
 </div>
 <div class="backup-links">
-<p><a href="#/bk-options">Real options</a> <a href="#/bk-time">Time variation</a> <a href="#/bk-yield">Yields</a> <a href="#/bk-scale">Cross-scale</a></p>
+<p><a href="#/bk-options">Real options</a> <a href="#/bk-scale">Cross-scale</a> <a href="#/bk-tax">Tax formulas</a></p>
 </div>
 <aside class="notes">
-<p>Planned: 60 s. Left: what the talk showed, one sentence each. Right: what the model does that the talk left out. The real options keep values non-negative when NOI turns negative (backup). The closed system lets migration carry wage shocks between cities. The asset pricing here is standard; the model’s strength is dynamics: time-varying risk and what it does to the leverage premium (backup: time variation). Bottom line: the theory is about price formation and returns across space, for housing at large (single-family rentals, owner-occupied housing, REIT portfolios); NCREIF is useful because it observes both return components and operating costs. If asked about limits: appraisal-based returns, and building quality and illiquidity are not separated from leverage.</p>
+<p>Planned: 60 s. Left: what the talk showed, one sentence each. Right: what the model does that the talk left out. The real options keep values non-negative when NOI turns negative (backup). The closed system lets migration carry wage shocks between cities. Prediction 5 was one consequence of time-varying risk; the model’s strength is dynamics. Bottom line: the theory is about price formation and returns across space, for housing at large (single-family rentals, owner-occupied housing, REIT portfolios); NCREIF is useful because it observes both return components and operating costs. If asked about limits: appraisal-based returns, and building quality and illiquidity are not separated from leverage.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -736,16 +801,6 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
 </section>
 <section id="backup" class="slide level2 center divider">
 <h2>Backup</h2>
-</section>
-<section id="bk-yield" class="slide level2" data-timing="80">
-<h2>Leverage raises yields when the rent claim yields more than the cost claim</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cap rate</mtext><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>y</mi><mi>r</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>r</mi></msub><mo>−</mo><msub><mi>y</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{cap rate} \;=\; y_r + (\varepsilon - 1)\,(y_r - y_c)</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="2.0em"></mspace><mspace width="1.0em"></mspace><msub><mi>y</mi><mi>c</mi></msub><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_r = r_f + \pi_k - \mu_{r,k} \qquad\quad y_c = r_f + \pi_{w,k} - \mu_{w,k}</annotation></semantics></math></p>
-<ul>
-<li>Returns need a risk condition: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math></li>
-<li>Yields need risk net of growth: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>&gt;</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k - \pi_{w,k} &gt; \mu_{r,k} - \mu_{w,k}</annotation></semantics></math></li>
-<li>With equal expected growth of rents and wages, the two coincide</li>
-</ul>
 </section>
 <section id="bk-fm" class="slide level2" data-timing="70">
 <h2>Fama–MacBeth: the price of beta risk across cities</h2>
@@ -813,14 +868,20 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
 </ul>
 <p><span class="source">The calibrated price of exposure reads sample capital gains as expected returns.</span></p>
 </section>
-<section id="bk-time" class="slide level2" data-timing="90">
-<h2>The leverage premium widens when the price of risk is high</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><mo>×</mo><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">R_{i,t+1} = \alpha_i + \delta_t + \gamma\,\big(\omega^{NT}_i \times cay_t\big) + u_{i,t+1}</annotation></semantics></math></p>
+<section id="bk-options" class="slide level2" data-timing="70">
+<h2>The options to idle, restart and rebuild keep values non-negative</h2>
+<div class="columns">
+<div class="column" style="width:53%;">
+<p><img data-src="figs/thresholds.svg" style="width:100.0%"></p>
+<p><span class="source">Idle below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>L</mi></msub><annotation encoding="application/x-tex">x_L</annotation></semantics></math>, restart above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>R</mi></msub><annotation encoding="application/x-tex">x_R</annotation></semantics></math>, build above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>H</mi></msub><annotation encoding="application/x-tex">x_H</annotation></semantics></math>. Schematic.</span></p>
+</div><div class="column" style="width:45%;">
 <ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><annotation encoding="application/x-tex">\omega^{NT}_i</annotation></semantics></math>: non-tax operating leverage of ZIP code <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></li>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">cay_t</annotation></semantics></math>: consumption-wealth ratio, a proxy for the price of risk</li>
-<li>Estimate: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1.140</mn></mrow><annotation encoding="application/x-tex">\gamma = 1.140</annotation></semantics></math> (s.e. 0.442), with ZIP-code and quarter fixed effects</li>
+<li>NOI can turn negative</li>
+<li>The owner can <span class="hl">idle</span> the building</li>
+<li><span class="hl2">Hysteresis:</span> restarts need higher rents</li>
+<li>Option value fades as rents rise</li>
 </ul>
+</div></div>
 </section>
 <section id="bk-tax" class="slide level2" data-timing="60">
 <h2>Taxes on value inherit the building’s leverage</h2>
@@ -849,38 +910,6 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
 <li>Rents inherit both loadings, amplified since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/(1-\alpha) &gt; 1</annotation></semantics></math></li>
 <li>City-specific shocks are not hedged by the outside option</li>
 </ul>
-</section>
-<section id="bk-sdf" class="slide level2" data-timing="60">
-<h2>Investors price the rent claim with a stochastic discount factor</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>Λ</mi><mi>t</mi></msub></mrow><msub><mi>Λ</mi><mi>t</mi></msub></mfrac><mo>=</mo><mi>−</mi><mspace width="0.167em"></mspace><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mrow><msub><mi>r</mi><mi>f</mi></msub><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><munder><munder><mrow><mi>λ</mi><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">risk premium </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>π</mi><mi>k</mi></msub></mrow></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">growth</mtext></munder></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\Lambda_t}{\Lambda_t} = -\,r_f\,dt \;-\; \lambda\,dB_t \qquad\qquad P_{k,d,t} \;=\; \frac{r_{k,d,t}}{r_f \;+\; \underbrace{\lambda\,\sigma_{r,k}}_{\text{risk premium }\pi_k} \;-\; \underbrace{\mu_{r,k}}_{\text{growth}}}</annotation></semantics></math></p>
-<ul>
-<li>Benchmark: one price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> for aggregate risk, none for city-specific risk</li>
-<li>Cap rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= r_f + \pi_k - \mu_{r,k}</annotation></semantics></math>; expected return <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">= r_f + \pi_k</annotation></semantics></math></li>
-</ul>
-</section>
-<section id="bk-pricing" class="slide level2" data-timing="80">
-<h2>Each leg of the building is a Gordon formula</h2>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>P</mi><mrow><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mfrac><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>x</mi><msub><mi>y</mi><mi>r</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of rents</mtext></munder><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><munder><munder><mfrac><mi>δ</mi><msub><mi>y</mi><mi>c</mi></msub></mfrac><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">value of costs</mtext></munder><mspace width="2.0em"></mspace><mspace width="2.0em"></mspace><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>r</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>y</mi><mi>c</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\frac{P_{k,d,t}}{w_{k,t}} \;=\; \underbrace{\frac{x}{y_r}}_{\text{value of rents}} \;-\; \underbrace{\frac{\delta}{y_c}}_{\text{value of costs}} \qquad\qquad \begin{aligned} y_r &amp;= r_f + \pi_k - \mu_{r,k} \\ y_c &amp;= r_f + \pi_{w,k} - \mu_{w,k} \end{aligned}</annotation></semantics></math></p>
-<ul>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≡</mo><mi>r</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x \equiv r/w</annotation></semantics></math>: rent relative to the wage, the state variable</li>
-<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac displaystyle="true"><mi>x</mi><mrow><mi>x</mi><mo>−</mo><mover><mi>δ</mi><mo accent="true">‾</mo></mover></mrow></mfrac></mrow><annotation encoding="application/x-tex">\varepsilon = \dfrac{x}{x - \bar\delta}</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>δ</mi><mspace width="0.167em"></mspace><msub><mi>y</mi><mi>r</mi></msub><mi>/</mi><msub><mi>y</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\bar\delta = \delta\, y_r / y_c</annotation></semantics></math></li>
-<li>Returns rise with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>π</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\pi_k &gt; \pi_{w,k}</annotation></semantics></math>, that is, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>&gt;</mo><msub><mi>σ</mi><mi>Ψ</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\,\sigma_{w,k} &gt; \sigma_\Psi</annotation></semantics></math></li>
-</ul>
-</section>
-<section id="bk-options" class="slide level2" data-timing="70">
-<h2>The options to idle, restart and rebuild keep values non-negative</h2>
-<div class="columns">
-<div class="column" style="width:53%;">
-<p><img data-src="figs/thresholds.svg" style="width:100.0%"></p>
-<p><span class="source">Idle below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>L</mi></msub><annotation encoding="application/x-tex">x_L</annotation></semantics></math>, restart above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>R</mi></msub><annotation encoding="application/x-tex">x_R</annotation></semantics></math>, build above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>H</mi></msub><annotation encoding="application/x-tex">x_H</annotation></semantics></math>. Schematic.</span></p>
-</div><div class="column" style="width:45%;">
-<ul>
-<li>NOI can turn negative</li>
-<li>The owner can <span class="hl">idle</span> the building</li>
-<li><span class="hl2">Hysteresis:</span> restarts need higher rents</li>
-<li>Option value fades as rents rise</li>
-</ul>
-</div></div>
 
 </section>
     </div>
