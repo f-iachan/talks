@@ -211,36 +211,82 @@ Ana Paula Ruhe
 </section>
 <section id="total-returns-separate-risk-premia-from-growth-expectations" class="slide level2" data-timing="80" data-mathcolor="π:#D55E00;g:#0072B2">
 <h2>Total returns separate risk premia from growth expectations</h2>
-<div class="columns">
+<div class="gbuild columns">
 <div class="column" style="width:58%;">
+<div class="gintro">
 <p>Constant expected rent growth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> and risk premium <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</p>
-<p><span class="hl2">Gordon growth</span>: the yield is then constant,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mtext mathvariant="normal">rent</mtext><mi>P</mi></mfrac><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">\frac{\text{rent}}{P} \;=\; r_f + \pi - g</annotation></semantics></math></p>
+<div class="gflip-lead">
+<p><span class="hl2">Gordon growth</span>: <span class="swap"><span class="before">price is proportional to rent,</span><span class="after">the yield is then constant,</span></span></p>
+</div>
+<div class="gflip">
+<p><span class="fragment s1" data-fragment-index="1"></span><span class="tok price"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="tok equals"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace></mrow><annotation encoding="application/x-tex">\,=\,</annotation></semantics></math></span><span class="tok rent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">rent</mtext><annotation encoding="application/x-tex">\text{rent}</annotation></semantics></math></span><span class="tok disc"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r_f + \pi - g</annotation></semantics></math></span><span class="bar from"></span><span class="bar to"></span></p>
+</div>
+</div>
+<div class="fragment s2" data-fragment-index="2">
 <table class="sum caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"></th>
+<th style="text-align: center;"><span class="fragment" data-fragment-index="3">higher <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span></th>
+<th style="text-align: center;"><span class="fragment" data-fragment-index="4">faster <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span></th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Income return (yield)</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r_f + \pi - g</annotation></semantics></math></td>
+<td style="text-align: center;"><span class="fragment up-pi" data-fragment-index="3">↑</span></td>
+<td style="text-align: center;"><span class="fragment up-g" data-fragment-index="4">↓</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Capital return (expected appreciation)</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mi>g</mi></mrow><annotation encoding="application/x-tex">+\;\; g</annotation></semantics></math></td>
+<td style="text-align: center;"><span class="fragment flat" data-fragment-index="3">–</span></td>
+<td style="text-align: center;"><span class="fragment up-g" data-fragment-index="4">↑</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="hl">Expected total return</span></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><msub><mi>r</mi><mi>f</mi></msub><mo>+</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">=\;\; r_f + \pi</annotation></semantics></math></td>
+<td style="text-align: center;"><span class="fragment up-pi" data-fragment-index="3">↑</span></td>
+<td style="text-align: center;"><span class="fragment flat" data-fragment-index="4">–</span></td>
 </tr>
 </tbody>
 </table>
+</div>
 </div><div class="column" style="width:40%;">
-<p><img data-src="figs/gordon.svg" style="width:100.0%"></p>
+<svg class="gfig" viewbox="0 0 470 385" role="img" aria-label="Expected appreciation against income yield. A higher risk premium moves a location to a higher line of equal expected total return; faster expected growth moves it along its line.">
+  <g class="fragment" data-fragment-index="2">
+    <path class="axis" d="M30 10V345H460"></path>
+    <text x="245" y="373" text-anchor="middle">income yield, net of the risk-free rate</text>
+    <text transform="translate(17 178) rotate(-90)" text-anchor="middle">expected appreciation</text>
+    <path class="iso" d="M50 100L280 330"></path>
+    <text class="small" x="286" y="318">same expected</text><text class="small" x="286" y="334">total return</text>
+  </g>
+  <g class="fragment s3" data-fragment-index="3">
+    <path class="iso dash" d="M92 22L354 284"></path>
+    <g class="arrow pi"><path class="shaft" pathlength="1" d="M170 220H278"></path><path class="head" d="M290 220l-17 -8v16z"></path></g>
+    <text class="lab pi" x="262" y="132">higher risk</text><text class="lab pi" x="262" y="151">premium</text>
+  </g>
+  <g class="fragment s4" data-fragment-index="4">
+    <g class="arrow g"><path class="shaft" pathlength="1" d="M170 220L98.5 148.5"></path><path class="head" d="M90 140l17.7 6.4l-11.3 11.3z"></path></g>
+    <text class="lab g" x="40" y="222">faster expected</text><text class="lab g" x="40" y="241">growth</text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><circle class="base" cx="170" cy="220" r="6"></circle></g>
+</svg>
 </div></div>
-<div class="takeaway">
+<div class="takeaway fragment" data-fragment-index="5">
 <p>A high yield can mean a risky location or a slow-growing one: confounding.<br>
 Most housing data show only one component.</p>
 </div>
 <aside class="notes">
-<p>Planned: 80 s. Say aloud: yields and price growth are the usual measures, and each confounds risk with expected growth. Repeat-sales indices measure appreciation and miss yields; total returns are hard to measure at fine geography. Capital return is appreciation, what price indices capture; the premium shows up in the other component, the yield. Point at the coloured terms: g enters twice with opposite signs, lowering the yield and raising appreciation by the same amount, so it cancels in the total return; pi enters once. Total returns isolate the premium, so we need both components. In regression terms: regress yields on a location characteristic and expected growth is an omitted variable, so the slope mixes the premium with growth; price indices recover growth but not the premium. The figure: faster growth slides a location along a line of equal total return, more risk moves it to a higher line; a yield alone cannot tell the two moves apart.</p>
+<p>Planned: 80 s. Five clicks: rearrange to the yield; the two return components and the figure; a higher premium, at given g; faster growth, along the line; the takeaway. Say aloud: yields and price growth are the usual measures, and each confounds risk with expected growth. Repeat-sales indices measure appreciation and miss yields; total returns are hard to measure at fine geography. Capital return is appreciation, what price indices capture; the premium shows up in the other component, the yield. Point at the coloured terms: g enters twice with opposite signs, lowering the yield and raising appreciation by the same amount, so it cancels in the total return; pi enters once. Total returns isolate the premium, so we need both components. In regression terms: regress yields on a location characteristic and expected growth is an omitted variable, so the slope mixes the premium with growth; price indices recover growth but not the premium. The figure: faster growth slides a location along a line of equal total return, more risk moves it to a higher line; a yield alone cannot tell the two moves apart.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -261,7 +307,7 @@ Most housing data show only one component.</p>
 <li><span class="hl2">Workers</span> live at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> from jobs at the center</li>
 <li><span class="hl2">Mobility</span>: every location offers utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ψ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Psi_t</annotation></semantics></math></li>
 <li><span class="hl2">Investors</span> own the buildings and price risk</li>
-<li><span class="hl2"><button type="button" class="pop-gatilho" popovertarget="pop-3">Aggregate shocks</button><span id="pop-3" popover="" class="pop-caixa"><strong>Stochastic processes</strong><br>• wage: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup></mrow><annotation encoding="application/x-tex">dw_{k,t}/w_{k,t} = \mu_{w,k},dt + \sigma_{w,k},dB_t + \varsigma_{w,k},dB^k_t</annotation></semantics></math><br>• outside option: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mi>/</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mo>,</mo><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mo>,</mo><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">d\Psi_t/\Psi_t = \mu_\Psi,dt + \sigma_\Psi,dB_t</annotation></semantics></math><br>• <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>: aggregate shock, priced; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>k</mi></msup><annotation encoding="application/x-tex">B^k</annotation></semantics></math>: city shock, not priced in the benchmark</span></span> move all wages and the outside option</li>
+<li><span class="hl2"><button type="button" class="pop-gatilho" popovertarget="pop-3">Aggregate shocks</button><span id="pop-3" popover="" class="pop-caixa"><strong>Stochastic processes</strong><br>• wage: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mo>+</mo><msub><mo>𝜍</mo><mrow><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>B</mi><mi>t</mi><mi>k</mi></msubsup></mrow><annotation encoding="application/x-tex">dw_{k,t}/w_{k,t} = \mu_{w,k}\,dt + \sigma_{w,k}\,dB_t + \varsigma_{w,k}\,dB^k_t</annotation></semantics></math><br>• outside option: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mi>/</mi><msub><mi>Ψ</mi><mi>t</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>σ</mi><mi>Ψ</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">d\Psi_t/\Psi_t = \mu_\Psi\,dt + \sigma_\Psi\,dB_t</annotation></semantics></math><br>• <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>: aggregate shock, priced; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>k</mi></msup><annotation encoding="application/x-tex">B^k</annotation></semantics></math>: city shock, not priced in the benchmark</span></span> move all wages and the outside option</li>
 <li><span class="hl2">City shocks</span> move only that city’s wage</li>
 </ul>
 </div><div class="column" style="width:34%;">
@@ -1430,6 +1476,98 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
         }
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
         else paint();
+      })();
+    </script>
+    <!-- PROVENANCE tier=T2 origin=new produced_by=claude-opus-5-5 (2026-12-15) verified=n/a; staged Gordon slide (parts/_gordon_build.qmd), SBE deck only: P = rent / D rearranges into rent / P = D, then the return table and the figure build up. The fragment class drives CSS transitions; the script only measures the terms. -->
+    <style>
+      .reveal .gflip-lead .swap { display: inline-grid; }
+      .reveal .gflip-lead .swap > * { grid-area: 1 / 1; transition: opacity .45s ease; }
+      .reveal .gflip-lead .after { opacity: 0; }
+      .reveal .gflip { position: relative; height: 2.5em; margin: .55em 0 .65em; }
+      .reveal .gflip p { margin: 0; }
+      .reveal .gflip .fragment { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .reveal .gflip .tok, .reveal .gflip .bar { position: absolute; left: 50%; top: 50%; white-space: nowrap; line-height: 1; }
+      .reveal .gflip .tok { transform: translate(-50%, -50%) translate(var(--x0, 0px), var(--y0, 0px)); transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
+      .reveal .gflip .bar { height: 1.6px; margin-top: -.8px; background: currentColor; transition: transform .45s ease; }
+      .reveal .gflip .bar.from { transform: translateX(-50%) translateX(var(--x0, 0px)) scaleX(1); transition-delay: .45s; }
+      .reveal .gflip .bar.to { transform: translateX(-50%) translateX(var(--x1, 0px)) scaleX(0); }
+      /* after the click: P drops, rent crosses over the equals sign, the discount rate rises */
+      .reveal .gflip:has(.fragment.visible) .tok { transform: translate(-50%, -50%) translate(var(--x1, 0px), var(--y1, 0px)); }
+      .reveal .gflip:has(.fragment.visible) .rent { transition-delay: .15s; }
+      .reveal .gflip:has(.fragment.visible) .disc { transition-delay: .4s; }
+      .reveal .gflip:has(.fragment.visible) .bar.from { transform: translateX(-50%) translateX(var(--x0, 0px)) scaleX(0); transition-delay: 0s; }
+      .reveal .gflip:has(.fragment.visible) .bar.to { transform: translateX(-50%) translateX(var(--x1, 0px)) scaleX(1); transition-delay: .55s; }
+      .reveal section:has(.gflip .fragment.visible) .gflip-lead .before { opacity: 0; }
+      .reveal section:has(.gflip .fragment.visible) .gflip-lead .after { opacity: 1; transition-delay: .5s; }
+      /* staged build: the formula opens in the middle of the slide, then moves to its place */
+      .reveal .gbuild .gintro { transform: translate(215px, 95px) scale(1.2); transform-origin: 0 0; transition: transform .7s cubic-bezier(.5, 0, .2, 1); }
+      .reveal .gbuild:has(.s2.visible) .gintro { transform: none; }
+      .reveal .gbuild th, .reveal .gbuild table.sum td { border-top: none; }
+      .reveal .gbuild table.sum tr:last-child td { border-top: 1.5px solid #22262b; }
+      .reveal .gbuild table.sum th { display: table-cell; border-bottom: none; padding: 0 .35em .1em; font-weight: 400; font-size: .85em; white-space: nowrap; }
+      .reveal .gbuild table { width: auto; }
+      .reveal .gbuild col { width: auto !important; }
+      .reveal .gbuild td { white-space: nowrap; padding-left: .3em; padding-right: .3em; }
+      .reveal .gbuild .up-pi { color: #D55E00; font-weight: 700; }
+      .reveal .gbuild .up-g { color: #0072B2; font-weight: 700; }
+      .reveal .gbuild .flat { color: #7b7262; }
+      .reveal .gfig { width: 100%; height: auto; display: block; overflow: visible; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; font-size: 17px; }
+      .reveal .gfig text { fill: #22262b; }
+      .reveal .gfig text.small { font-size: 14px; fill: #7b7262; }
+      .reveal .gfig text.pi { fill: #D55E00; } .reveal .gfig text.g { fill: #0072B2; }
+      .reveal .gfig .axis { fill: none; stroke: #22262b; stroke-width: 1.3; }
+      .reveal .gfig .iso { fill: none; stroke: #22262b; stroke-width: 2; }
+      .reveal .gfig .dash { stroke-dasharray: 9 7; transform: translateX(-120px); transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+      .reveal .gfig .s3.visible .dash { transform: none; }
+      .reveal .gfig .base { fill: #22262b; }
+      .reveal .gfig .shaft { fill: none; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.5, 0, .2, 1); }
+      .reveal .gfig .head { transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+      .reveal .gfig .pi .shaft { stroke: #D55E00; } .reveal .gfig .pi .head { fill: #D55E00; transform: translateX(-108px); }
+      .reveal .gfig .g .shaft { stroke: #0072B2; } .reveal .gfig .g .head { fill: #0072B2; transform: translate(71.5px, 71.5px); }
+      .reveal .gfig .visible .shaft { stroke-dashoffset: 0; }
+      .reveal .gfig .visible .head { transform: none; }
+    </style>
+    <script>
+      (function () {
+        function layout(box) {
+          var q = function (s) { return box.querySelector(s); };
+          var P = q(".price"), E = q(".equals"), R = q(".rent"), D = q(".disc");
+          if (!D.offsetWidth) return; // slide not displayed yet
+          var em = parseFloat(getComputedStyle(box).fontSize);
+          var gap = .25 * em, up = -.4 * em, mid = .25 * em, down = .9 * em, pad = .12 * em;
+          var wP = P.offsetWidth, wE = E.offsetWidth, wD = D.offsetWidth + pad, wF = Math.max(R.offsetWidth, wP) + pad;
+          // The equals sign and the discount rate keep their place; centred on the final form.
+          var left = -(wF + gap + wE + gap + wD) / 2;
+          var xE = left + wF + gap + wE / 2, xD = xE + wE / 2 + gap + wD / 2;
+          var xF = left + wF / 2, xP = xE - wE / 2 - gap - wP / 2;
+          // Heights are baselines relative to the fraction bar, so the terms line up as in typeset math.
+          function base(el) {
+            var h = el.offsetHeight, m = document.createElement("span");
+            m.style.cssText = "display:inline-block;width:0;height:0";
+            el.appendChild(m);
+            var b = m.offsetTop - (el.offsetHeight - h) - h / 2;
+            el.removeChild(m);
+            return b;
+          }
+          var bP = base(P), bE = base(E), bR = base(R), bD = base(D);
+          function put(el, x0, y0, x1, y1) {
+            el.style.setProperty("--x0", x0 + "px"); el.style.setProperty("--y0", y0 + "px");
+            el.style.setProperty("--x1", x1 + "px"); el.style.setProperty("--y1", y1 + "px");
+          }
+          put(P, xP, mid - bP, xF, down - bP); put(E, xE, mid - bE, xE, mid - bE);
+          put(R, xD, up - bR, xF, up - bR); put(D, xD, down - bD, xD, mid - bD);
+          var a = q(".bar.from"), b = q(".bar.to");
+          a.style.width = wD + "px"; b.style.width = wF + "px";
+          put(a, xD, 0, xD, 0); put(b, xF, 0, xF, 0);
+        }
+        function start() {
+          document.querySelectorAll(".gflip").forEach(function (box) {
+            new ResizeObserver(function () { layout(box); }).observe(box);
+            if (document.fonts) document.fonts.ready.then(function () { layout(box); });
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+        else start();
       })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
