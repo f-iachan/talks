@@ -598,7 +598,7 @@ Something is missing to explain the within-city facts.</p>
 })();
 </script>
 <div class="takeaway">
-<p>NOI is a portfolio long rents and short costs: a <span class="hl">levered</span> position.</p>
+<p>Net operating income (NOI) is long rents and short costs: a <span class="hl">levered</span> position.</p>
 </div>
 <div class="backup-links">
 <p><a href="#/bk-options">Real options</a></p>
@@ -759,12 +759,14 @@ Something is missing to explain the within-city facts.</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>ω</mi><mi>i</mi><mrow><mi>N</mi><mi>T</mi></mrow></msubsup><annotation encoding="application/x-tex">\omega^{NT}_i</annotation></semantics></math>: leverage from expense accounts; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>a</mi><msub><mi>y</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">cay_t</annotation></semantics></math>: price-of-risk proxy</li>
 <li>Estimate: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1.140</mn></mrow><annotation encoding="application/x-tex">\gamma = 1.140</annotation></semantics></math> (s.e. 0.442), ZIP and quarter fixed effects</li>
+<li>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>a</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">cay</annotation></semantics></math> goes from its 10th to its 90th percentile, the return gap widens by <span class="hl">125 bp/qtr</span></li>
 </ul>
+<p><span class="source">Return gap: predicted, between ZIP codes at the 90th and 10th percentiles of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ω</mi><mrow><mi>N</mi><mi>T</mi></mrow></msup><annotation encoding="application/x-tex">\omega^{NT}</annotation></semantics></math>.</span></p>
 <div class="restriction">
 <p><strong>Test of Prediction 5.</strong> Leverage interacted with the consumption-wealth ratio.</p>
 </div>
 <aside class="notes">
-<p>Planned: 90 s. In the model, pi_i(z) = pi_0(z) + Gamma(z) epsilon_i(z): a part common to the city and a part proportional to the elasticity, Gamma being the premium per unit of elasticity. The prediction needs both ingredients: without operating costs epsilon is one everywhere; without a time-varying price of risk the spread does not move. The interaction mixes the change in the price of risk with changes in loadings, so it does not recover the price of risk by itself.</p>
+<p>Planned: 90 s. In the model, pi_i(z) = pi_0(z) + Gamma(z) epsilon_i(z): a part common to the city and a part proportional to the elasticity, Gamma being the premium per unit of elasticity. The prediction needs both ingredients: without operating costs epsilon is one everywhere; without a time-varying price of risk the spread does not move. The interaction mixes the change in the price of risk with changes in loadings, so it does not recover the price of risk by itself. Size: compare a high-leverage ZIP code with a low-leverage one. When cay goes from its 10th to its 90th percentile, the predicted return gap between them widens by 125 basis points per quarter.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
