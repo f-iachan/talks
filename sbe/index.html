@@ -368,7 +368,7 @@ Within a city only the commute differs, so every location carries the same risk.
 </div>
 <div class="takeaway">
 <p>Within a city, the rent claim earns the <span class="hl">same premium</span> at every location.<br>
-Something is missing to explain the within-city facts.</p>
+So far, the model has no return differences within a city.</p>
 </div>
 <aside class="notes">
 <p>Planned: 100 s. Benchmark: one price lambda for aggregate risk, none for city-specific risk. The same discount factor values rents, NOI and real options. A Gordon formula with a risk premium: cap rate r_f + pi_k - mu_r, expected return r_f + pi_k. Distance moves the level of rent, not its risk. sigma_r is rent’s loading on the aggregate shock, from the pop-up on the rents slide.</p>
@@ -664,7 +664,7 @@ Something is missing to explain the within-city facts.</p>
 <p><span class="prop-label">Prediction 3.</span> Within a city, cap rates and income returns rise with distance if and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>&gt;</mo><msub><mi>y</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">y_r &gt; y_c</annotation></semantics></math>.</p>
 </div>
 <div class="intuition">
-<p><span class="prop-label">Intuition.</span> Yields need risk net of growth.</p>
+<p><span class="prop-label">Intuition.</span> Same comparison, net of growth.</p>
 </div>
 </div></div>
 <p><span class="source">Both formulas are those of levered equity. Assumption 2 (finite value): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>r</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_r &gt; 0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_c &gt; 0</annotation></semantics></math>, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r &gt; g</annotation></semantics></math> of the Gordon formula.</span></p>
@@ -697,7 +697,7 @@ Something is missing to explain the within-city facts.</p>
 </div>
 </div></div>
 <div class="restriction">
-<p><strong>Assumption 1, checked:</strong> non-tax costs, 0.80 (s.e. 0.04). <strong>Test of Prediction 4:</strong> property taxes, 1.19 (s.e. 0.07).</p>
+<p><strong>Data for Assumption 1:</strong> non-tax costs, 0.80 (s.e. 0.04). <strong>Test of Prediction 4:</strong> property taxes, 1.19 (s.e. 0.07).</p>
 </div>
 <div class="backup-links">
 <p><a href="#/bk-tax">Tax formulas</a></p>
@@ -787,7 +787,7 @@ Something is missing to explain the within-city facts.</p>
 <ul>
 <li>Rents inherit urban risk; one discount factor prices it</li>
 <li>Across cities, more exposed cities earn more</li>
-<li>Within cities, operating costs lever thin margins</li>
+<li>Within cities, operating costs add leverage</li>
 </ul>
 </div>
 <div class="leg">
@@ -887,7 +887,7 @@ The theory is for housing at large; NCREIF has particularly useful data.</p>
 <li>Implied spread between high- and low-exposure metros: <span class="hl">0.17 pp/qtr</span></li>
 <li>Observed across 28 metros: 0.26 pp/qtr (s.e. 0.22)</li>
 </ul>
-<p><span class="source">The calibrated price of exposure reads sample capital gains as expected returns.</span></p>
+<p><span class="source">The calibration treats sample capital gains as expected returns.</span></p>
 </section>
 <section id="bk-options" class="slide level2" data-timing="70">
 <h2>The options to idle, restart and rebuild keep values non-negative</h2>
